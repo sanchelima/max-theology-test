@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Literacy Practice Test</title>
+<meta name="claude:search" content="A scenario-based multiple-choice practice test for a high school personal finance semester exam built on Dave Ramsey's Foundations ideas: budgeting, emergency funds, consumer awareness, careers, banking, insurance, taxes, housing and investing. Students pick topics, answer one question at a time with instant feedback, see a score by topic, retry misses, and practice short-answer questions with sample answers. Looks like a clean exam booklet with a deep green header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging exam booklet for a high-schooler.
+   IDEA: a cash envelope / exam booklet that grades itself as you go.
+   PICTURE: the question card itself, large, with tappable answers.
+   COLOUR and TYPE: white page, deep money-green band; Spectral titles, Source Sans 3 body.
+   LAYOUT: band header, then one centered column (max 720px). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111816);--ink:light-dark(#18201d,#e8f0ec);--mute:light-dark(#56635d,#a7b6ae);--band:light-dark(#14472f,#0c2a1c);--bandInk:#fff;--card:light-dark(#f6faf8,#18221e);--line:light-dark(#dbe5e0,#2d3a34);--ok:light-dark(#1f7a4a,#5fd39a);--okBg:light-dark(#e6f5ec,#123323);--bad:light-dark(#b3261e,#ff8a80);--badBg:light-dark(#fdeceb,#3a1513);--acc:light-dark(#14472f,#8fe0b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bandInk);padding:28px 0 26px}
+header h1{font-size:clamp(28px,6vw,42px)}
+header p{margin:8px 0 0;opacity:.85;font-size:16px}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+</style>
+<header><div class="wrap">
+<h1>Financial Literacy Practice Test</h1>
+<p>Semester Exam · Friday, Dec 11 · Ramsey Foundations</p>
+<div class="bar"><i id="prog"></i></div>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0 22px;font-size:16px}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.big{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;font-size:18px}
+.big:disabled{opacity:.4}
+.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.q{font-size:clamp(20px,3.4vw,25px);margin:12px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--line)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}
+.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}
+.opt.bad b{background:var(--bad);color:var(--bg)}
+textarea{width:100%;min-height:130px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;resize:vertical}
+.reveal{margin-top:12px}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}.fb.info{background:var(--line)}
+.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:18px}
+.score{font-family:Spectral,Georgia,serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--acc)}
+.secs{display:grid;gap:8px;margin:20px 0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.sec span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.miss{list-style:none;padding:0;margin:12px 0 24px;display:grid;gap:10px}
+.miss li{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.btns{display:grid;gap:10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+
+<section id="start">
+<h2 style="font-size:28px">Pick what to practice</h2>
+<div class="chips" id="chips"></div>
+<label class="row"><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+<button class="big" id="go">Start</button>
+<p class="note" id="count"></p>
+<p class="note">The real test is mostly scenarios: 55–75 multiple choice/true-false, 3–5 short answers and 2–3 longer answers. “Written answers” gives you the 13 practice prompts from the guide. Type your answer, then compare it to a sample. Those aren’t scored.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="card">
+<div class="meta"><span id="sec"></span><span id="num"></span></div>
+<h3 class="q" id="qt"></h3>
+<div class="opts" id="opts"></div>
+<div id="wr" hidden><textarea id="ta" placeholder="Type your answer here first…"></textarea><button class="big ghost reveal" id="show">Show sample answer</button></div>
+<div class="fb" id="fb"></div>
+<button class="big next" id="nx" hidden>Next</button>
+</div>
+<p class="note">Tip: keys 1–4 pick an answer, Enter goes next.</p>
+</section>
+
+<section id="done" hidden>
+<div class="card">
+<div class="score" id="pct"></div>
+<p id="raw" style="margin:6px 0 0;font-weight:600"></p>
+<div class="secs" id="secs"></div>
+</div>
+<h2 style="font-size:24px;margin:28px 0 4px" id="mh">Review what you missed</h2>
+<ul class="miss" id="miss"></ul>
+<div class="btns">
+<button class="big" id="retry">Retry the ones I missed</button>
+<button class="big ghost" id="again">Back to start</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const TF=['True','False'];
+const S={B:'Budgeting',E:'Saving & Emergency Funds',C:'Consumer Awareness',K:'Careers',N:'Banking',I:'Insurance',T:'Taxes',H:'Housing',V:'Investing & Retirement',W:'Written answers'};
+// [section, question, options, correctIndex, explanation, keepOrder]
+// W items: [ 'W', prompt, sampleAnswer ]
+const RAW=[
+['B','Maya’s job pays $2,000 a month, but after taxes her paycheck is $1,600. What number should her budget start with?',['$1,600, her net (take-home) income','$2,000, her gross income','$1,800, the average of the two','Whatever she spent last month'],0,'Budget with net income. That’s the money you actually get to spend. Budgeting with gross pay plans money you’ll never see.'],
+['B','What does a zero-based budget mean?',['Every dollar has a job: income minus everything you assign equals zero','You spend zero dollars that month','Your bank balance hits zero at the end of the month','You start saving from zero every January'],0,'Zero-based = every dollar gets assigned (giving, saving, spending) until income minus the plan = $0.'],
+['B','Jake makes $1,500. He planned $1,400 and left $100 “extra.” By the end of the month the $100 was gone on snacks and games. What went wrong?',['The $100 was unassigned money with no job, so it disappeared','He should have used gross income','He gave too much','Nothing, that’s how budgets work'],0,'Unassigned money breaks a budget. If a dollar doesn’t have a job, it gets spent without a plan.'],
+['B','According to your guide, what’s the order of priority in a budget?',['Giving, then saving, then spending','Spending, then saving, then giving','Saving, then spending, then giving','Bills first, then whatever is left over'],0,'First priority = giving, then saving, then spending.'],
+['B','Halfway through the month, Sofia has overspent her restaurant category by $40. What’s the best fix?',['Move $40 from another category (like entertainment) so the budget still balances','Put it on a credit card and pay it later','Ignore it; it’s only $40','Throw out the budget and start next month'],0,'Adjust the budget. Pull from another category so every dollar still has a job and the total stays at zero.'],
+['B','Tracking your spending helps you follow your plan and avoid overdrafts.',TF,0,'True. Tracking shows where money is going before you run out.',1],
+['B','Using cash envelopes for categories like food and fun mainly builds…',['Self-control','Credit score','Interest income','Tax savings'],0,'When the envelope is empty, you’re done spending. That builds self-control.'],
+['B','Liam spent his grocery money on concert tickets. Now he says he “has an emergency” because he can’t buy food. This is…',['A fake emergency caused by overspending','A true emergency, so he should use his emergency fund','A sinking fund','A fixed expense'],0,'Overspending creates “fake emergencies.” It was planned money he chose to spend elsewhere.'],
+['B','Which of these is a VARIABLE expense?',['Groceries','Rent','Car insurance premium','Netflix subscription'],0,'Variable expenses change month to month (food, gas, fun). Fixed expenses stay the same (rent, insurance, subscriptions).'],
+['B','Nate knows his $600 car registration is due in 12 months, so he saves $50 a month for it. This is called a…',['Sinking fund','Emergency fund','Retirement account','Overdraft'],0,'A sinking fund saves a little each month for a known future expense.'],
+['B','Budget check: Income $2,000. Giving $200 · Saving $200 · Rent $900 · Food $300 · Transportation $200 · Fun $100. What’s wrong?',['Only $1,900 is assigned; $100 has no job, so it’s not zero-based','Giving should come last','Rent is too low','Nothing is wrong'],0,'200+200+900+300+200+100 = $1,900. The extra $100 needs a job to make it a zero-based budget.'],
+['B','What usually happens if you ignore your spending for a whole month?',['You overspend, run short, and the budget fails','Your budget balances itself','You automatically save more','Your bank fixes it for you'],0,'Budgets fail when nobody tracks them. Ignoring spending leads to overspending and overdrafts.'],
+
+['E','The main job of an emergency fund is…',['Protection from debt when life happens','Money for vacations','A way to build wealth fast','Money for holiday gifts'],0,'An emergency fund keeps you from reaching for a credit card or loan when something goes wrong.'],
+['E','How big should a TEEN’S emergency fund be?',['$500','$1,000','3–6 months of expenses','$50'],0,'Ramsey’s first Foundation for teens: save a $500 emergency fund.'],
+['E','How big should an ADULT’S fully funded emergency fund be?',['3–6 months of living expenses','$500','One paycheck','One year of income'],0,'Adults: 3–6 months of expenses.'],
+['E','An adult’s living expenses are $3,000 a month. What’s a fully funded emergency fund?',['$9,000–$18,000','$3,000','$500','$36,000'],0,'3 × $3,000 = $9,000 and 6 × $3,000 = $18,000.'],
+['E','Which situation is a REAL emergency?',['Your car’s brakes fail and you need the car to get to work','A new phone comes out','Your favorite sneakers go on sale','Friends invite you on a last-minute trip'],0,'A real emergency is unexpected, necessary and urgent. The others are wants.'],
+['E','A real emergency must be…',['Unexpected, necessary, and urgent','Expensive, fun, and planned','Anything over $100','Something your friends also need'],0,'All three: unexpected, necessary, urgent.'],
+['E','Why is cash better than credit for emergencies?',['Cash handles it without adding debt or interest','Credit cards are always free','Cash earns more interest','Banks won’t take credit cards in emergencies'],0,'Using credit turns one bad day into debt that follows you. Cash ends the problem.'],
+['E','A big sale on sneakers you’ve wanted is a good reason to use your emergency fund.',TF,1,'False. Not unexpected, necessary or urgent. It’s a want.',1],
+
+['C','You looked at headphones online once. Now ads for those headphones follow you on every app and website. This is…',['Retargeting','Comparison shopping','Power over purchase','A sinking fund'],0,'Retargeting: ads follow you based on your past searches.'],
+['C','One-click buying, convenience and emotions are big causes of…',['Impulse purchases','Comparison shopping','Emergency funds','Compound growth'],0,'Impulse purchases: buying without planning.'],
+['C','Emma wants a $90 hoodie. She waits a day and asks herself why she really wants it. This is…',['Power over purchase','Retargeting','Impulse buying','A fake emergency'],0,'Power over purchase: slowing down and asking why you want it.'],
+['C','According to your study guide, about how much do Americans spend per year on impulse purchases?',['$2,100','$210','$21,000','$500'],0,'Your guide says about $2,100 a year.'],
+['C','Why do tap-to-pay and digital payments lead to overspending?',['They reduce the “pain of paying,” so spending feels less real','They charge extra fees','They only work at expensive stores','They don’t show up on your bank statement'],0,'Digital payments reduce the “pain of paying.” Handing over cash feels real; tapping a phone doesn’t.'],
+['C','Ava checks the price of the same TV at three stores and online before buying. This is…',['Comparison shopping','Retargeting','Impulse buying','Diversification'],0,'Comparison shopping: checking prices on the same item before you buy.'],
+
+['K','Which is a SOFT skill?',['Communicating clearly and making eye contact','Welding','Coding in Python','Using Excel formulas'],0,'Soft skills are people skills: communication, teamwork, eye contact. The others are hard (technical) skills.'],
+['K','Which is a HARD skill?',['Operating a forklift','Teamwork','Being on time','Friendly attitude'],0,'Hard skills are specific, teachable technical abilities.'],
+['K','Marcus spends a day following a nurse at a hospital to see what the job is really like. This is…',['Job shadowing','An internship paycheck','Networking online','A soft skill'],0,'Job shadowing = real-world exposure, learning on-site.'],
+['K','Which is an example of GOOD workplace behavior?',['Showing up early, making eye contact and asking questions','Texting during a meeting','Arriving late but staying late','Blaming coworkers for mistakes'],0,'Good behavior shows respect and reliability. The others are poor workplace behavior.'],
+['K','Knowing your strengths helps you…',['Choose a career intentionally','Get a bigger tax refund','Avoid paying rent','Skip job interviews'],0,'Strengths help you choose a career on purpose, not by accident.'],
+['K','Eye contact is a hard skill.',TF,1,'False. It’s a soft skill.',1],
+
+['N','Why should you check your bank account regularly?',['To catch fraud and prevent overdrafts','To earn more interest','Banks require it daily','To raise your credit score'],0,'Checking often catches charges you didn’t make and stops you from spending money you don’t have.'],
+['N','FDIC (banks) and NCUA (credit unions) insure your deposits up to…',['$250,000','$25,000','$1,000,000','Unlimited'],0,'Up to $250,000 per depositor, per insured bank, for each account ownership category.'],
+['N','A checking account is mainly used for…',['Daily spending','Long-term investing','Retirement','Emergency savings only'],0,'Checking = daily spending money.'],
+['N','Your account has $40. You swipe your debit card for $55. What will most likely happen?',['You get charged an overdraft fee','The bank declines and pays you interest','Nothing; debit cards can’t overdraft','The $15 is forgiven'],0,'Spending more than your balance = overdraft, and banks charge a fee for it.'],
+['N','Your app shows a $30 charge as “pending.” What does that mean?',['The purchase is approved but hasn’t fully gone through yet','The charge was cancelled','The bank is investigating fraud','The money was deposited'],0,'Pending = approved but not finished processing. The money is still spoken for, so don’t count it as available.'],
+['N','You see a $200 charge from a store you’ve never visited. What should you do first?',['Contact your bank right away and lock or report the card','Wait a month to see if it goes away','Post about it on social media','Close your eyes and hope it was a mistake'],0,'Suspicious activity: contact the bank immediately so they can block the card and dispute the charge.'],
+['N','You’re writing a check for $52.35. How should the amount be written in words?',['Fifty-two and 35/100','Fifty-two dollars point three five','52 and 35 cents','Five two and thirty-five'],0,'Write dollars in words, cents as a fraction over 100: “Fifty-two and 35/100.”'],
+['N','A check shows $125.00 in the number box but “One hundred fifty and 00/100” on the written line. What’s the problem?',['The number and written amounts don’t match','The date is missing','It needs two signatures','Nothing is wrong'],0,'The numeric amount and written amount must match. This check has an error.'],
+['N','Your check register says $450. Your bank statement says $500. You wrote a $50 check that hasn’t cleared yet. What’s going on?',['The $50 outstanding check explains the difference; your account balances','The bank stole $50','You have an extra $50 to spend','You should ignore your register'],0,'Balancing = comparing your records with the statement. Subtract checks that haven’t cleared yet: $500 − $50 = $450. It matches.'],
+
+['I','Insurance works by…',['Transferring risk from you to the insurance company','Making you money','Getting rid of all risk','Lowering your taxes'],0,'You pay a premium so the company takes on the big financial risk.'],
+['I','You rear-end another driver. Which coverage pays to fix THEIR car?',['Liability','Comprehensive','Renters','PIP'],0,'Liability covers damage you cause to others.'],
+['I','A hailstorm dents your parked car. Which coverage applies?',['Comprehensive','Liability','Renters','PIP'],0,'Comprehensive covers theft, weather and vandalism.'],
+['I','Someone breaks into your car and steals it. Which coverage applies?',['Comprehensive','Liability','PIP','Renters'],0,'Theft falls under comprehensive.'],
+['I','A fire in your apartment destroys your laptop and clothes. Which insurance covers your stuff?',['Renters insurance','The landlord’s insurance','Liability','PIP'],0,'Renters insurance protects your belongings. The landlord’s policy covers the building.'],
+['I','After a crash, your passenger needs to go to the doctor. Which coverage pays the medical bills?',['PIP (personal injury protection)','Comprehensive','Renters','The other driver’s gym membership'],0,'PIP covers medical expenses for you and your passengers.'],
+['I','Your deductible is $500 and the repair costs $2,000. How much does insurance pay?',['$1,500','$2,000','$500','$2,500'],0,'You pay the deductible first ($500); insurance pays the rest: $2,000 − $500 = $1,500.'],
+['I','Your deductible is $1,000 and the repair costs $800. How much does insurance pay?',['$0','$800','$200','$1,000'],0,'The damage is less than your deductible, so you pay all $800 and insurance pays nothing.'],
+['I','Your landlord’s insurance will replace your belongings if the apartment floods.',TF,1,'False. The landlord covers the building. You need renters insurance for your things.',1],
+
+['T','You start your first job and HR hands you a form that tells them how much tax to take out of your paycheck. Which form?',['W-4','W-2','1099-INT','1098-T'],0,'W-4: tells your employer how much tax to withhold.'],
+['T','In January your employer sends a form showing what you earned last year and the taxes withheld. Which form?',['W-2','W-4','1099-INT','1040'],0,'W-2: wages and taxes withheld.'],
+['T','Your savings account earned interest last year. Which form reports it?',['1099-INT','W-2','W-4','1098-T'],0,'1099-INT: interest income.'],
+['T','Which form is the education statement your college sends about tuition?',['1098-T','1099-INT','W-4','W-2'],0,'1098-T: education (tuition) statement.'],
+['T','What is Form 1040?',['The federal income tax return you file','The form telling your boss what to withhold','A bank statement','A pay stub'],0,'The 1040 is the federal tax return, where everything from your W-2 and 1099s comes together.'],
+['T','Ella files her tax return but forgets the 1099-INT from her savings account. What’s the problem?',['Her return is incomplete; you need all your tax documents to file correctly','Nothing; interest doesn’t count','The bank files it for her','She gets a bigger refund'],0,'You need all tax documents to file correctly. Missing forms mean a wrong return.'],
+['T','Per your study guide: everyone who earns income must file a federal tax return.',TF,0,'True for your test. (In real life there are income minimums, but your teacher’s guide says this, so mark True.)',1],
+
+['H','Your take-home pay is $3,200 a month. Using the 25% rule, what’s the most rent you should pay?',['$800','$1,200','$1,600','$3,200'],0,'25% × $3,200 = $800.'],
+['H','What does “house poor” mean?',['Spending so much on housing that you can’t afford anything else','Owning a small house','Living with your parents','Having renters insurance'],0,'House poor = housing eats your budget. Keep rent at 25% of take-home pay or less.'],
+['H','Jordan takes home $2,400 a month and wants an apartment that’s $1,000. Is that smart?',['No: that’s about 42% of take-home; 25% would be $600','Yes: rent can be up to half your pay','Yes: anything under $1,000 is fine','No: rent should be 5%'],0,'$1,000 ÷ $2,400 ≈ 42%. Max at 25% is $600.'],
+['H','A pipe bursts in your apartment, damaging the walls and your TV. Who covers what?',['Landlord covers the building; your renters insurance covers your TV','Landlord covers everything','You cover everything','Nobody; pipes aren’t covered'],0,'Landlord covers the building; you must cover your own things.'],
+
+['V','In compound growth, what is the MOST important factor?',['Time','Luck','The bank you use','Picking one hot stock'],0,'Time. The longer money grows, the more your growth earns growth.'],
+['V','“Rate of return” means…',['How fast your investment grows','The fee to open an account','Your tax refund','How often you check your account'],0,'Rate of return = how fast your investment grows, usually as a % per year.'],
+['V','A mutual fund is…',['A mix of investments like stocks, bonds and money markets','One single company’s stock','A savings account','A type of insurance'],0,'Mutual funds pool money into many investments at once.'],
+['V','Why is diversification smart?',['It spreads money out, which reduces risk','It guarantees you’ll never lose money','It avoids all taxes','It makes you rich overnight'],0,'Diversification = don’t put all your eggs in one basket. It reduces risk.'],
+['V','What’s special about a Roth IRA?',['It grows tax-free','You can never take money out','It’s only for people over 65','It’s a type of insurance'],0,'Roth IRA: grows tax-free.'],
+['V','The stock market drops 20%. What should a long-term investor do?',['Stay the course and keep investing','Sell everything right away','Stop investing forever','Move it all into one stock'],0,'Long-term investors stay the course during downturns. Selling locks in the loss.'],
+['V','You invest $100 a month. One month shares cost $20; the next month they drop to $10. What happens?',['You get 10 shares instead of 5; buying when prices fall gets you more shares','You lose your $100','You get fewer shares','Nothing changes'],0,'$100 ÷ $20 = 5 shares; $100 ÷ $10 = 10 shares. Buying when prices fall = more shares.'],
+['V','Putting all your money in one company’s stock is…',['High risk','Low risk','Diversified','Guaranteed'],0,'One stock = HIGH risk. If that company struggles, everything goes with it.'],
+['V','Ramsey’s plan says to invest what percent of income for retirement?',['15%','5%','50%','1%'],0,'Invest 15% for retirement.'],
+['V','Ana invests $2,000 a year from age 25 to 35, then stops. Ben invests $2,000 a year from 35 to 65. Same rate of return. Who likely has more at 65?',['Ana, because starting early gives more time to grow','Ben, because he put in more money','They have the same','Neither; investing doesn’t grow'],0,'Ana put in $20,000 and Ben $60,000. At 8–10% growth, Ana still ends up with more because her money had 10 extra years to grow. Early investing beats higher late investing.'],
+['V','A mutual fund lists its holdings as 70% stocks, 25% bonds, 5% cash. What is its MAIN investment?',['Stocks','Bonds','Cash','Real estate'],0,'The biggest share (70%) is stocks.'],
+
+['W','1. How does tracking your expenses help your budget succeed?','Tracking shows exactly where money goes, so you can catch overspending early, move money between categories before you run out, avoid overdrafts, and actually follow the plan instead of guessing.'],
+['W','2. What are the Four Walls? Why must they be prioritized?','Food, utilities, shelter and transportation. They come first because they keep you alive and able to work. If money is tight, cover these before anything else, including debt payments.'],
+['W','3. Why is time the most important part of investing?','Compound growth: your money earns returns, then those returns earn returns. The longer it’s invested, the bigger that snowball. Someone who starts early with less can beat someone who starts late with more.'],
+['W','4. Why is paying cash often better than credit?','Cash means no debt and no interest, and handing over cash “hurts,” so you spend less. Credit makes it easy to overspend and turns purchases into payments that cost more over time.'],
+['W','5. Why is personal finance dependent on behavior?','Ramsey: personal finance is about 80% behavior and 20% head knowledge. Knowing what to do doesn’t help unless you have the self-control to budget, avoid impulse buys, save and stay out of debt.'],
+['W','6. What are some key components of successful budgeting?','Use net income; make a zero-based budget (every dollar has a job); give, then save, then spend; track spending; adjust categories when you overspend; use cash envelopes for problem areas; redo it every month.'],
+['W','7. What are two questions smart spenders ask before making a purchase?','Check your class notes for your teacher’s exact wording. Two strong ones: “Do I really need this, or do I just want it?” and “Can I afford it, and is it in my budget?” (Also: “Why do I want it?”, which is power over purchase.)'],
+['W','8. Describe the process of balancing your checking account.','Record every transaction in your register. When the statement comes, compare it line by line. Mark what has cleared, list outstanding checks and deposits, add/subtract them from the bank balance, and make sure it matches your register. Investigate any difference.'],
+['W','9. Identify the Five Foundations and describe each. Then evaluate how they help you manage money right now.','(1) Save a $500 emergency fund. (2) Get out of debt and stay out. (3) Pay cash for your car. (4) Pay cash for college. (5) Build wealth and give. Right now: a $500 fund covers surprises, avoiding debt keeps your income yours, and saving for a car and college means starting adult life free of payments.'],
+['W','10. Explain how debt can hold someone back from “living like no one else” after retirement.','Debt payments eat income that could be invested. Less invested means less compound growth, so less money at retirement. Ramsey’s line: “Live like no one else now so later you can live and give like no one else.”'],
+['W','11. Describe how compound growth, time and consistent investing work together. Why can stopping during downturns hurt?','Investing regularly over a long time lets growth build on growth. During downturns, prices are low, so your same dollars buy more shares. Stopping or selling locks in losses and misses the recovery.'],
+['W','12. Why is monitoring your bank account regularly essential? (budgeting + fraud)','Budgeting: you know your real balance, avoid overdrafts and see if you’re on plan. Fraud: you spot charges you didn’t make and report them to the bank fast.'],
+['W','13. Describe how an emergency fund protects your financial stability. Give an example.','It covers unexpected, necessary, urgent costs with cash so you don’t go into debt. Example: your car battery dies and you need it to get to work; you pay with the fund instead of a credit card, then rebuild it.']
+];
+const Q=RAW.map((r,i)=>r[0]==='W'?{id:i,s:'W',q:r[1],ans:r[2],w:1}:{id:i,s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],k:!!r[5]});
+
+const $=id=>document.getElementById(id);
+const keys=Object.keys(S);
+const sel=new Set(keys.filter(k=>k!=='W'));
+let set=[],i=0,right=0,graded=0,missed=[],answered=false,cur=null;
+
+function chips(){
+  const allMC=keys.filter(k=>k!=='W').every(k=>sel.has(k));
+  $('chips').innerHTML=`<button class="chip" data-s="all" aria-pressed="${allMC}">All topics</button>`+
+    keys.map(k=>`<button class="chip" data-s="${k}" aria-pressed="${sel.has(k)}">${S[k]}</button>`).join('');
+  const n=Q.filter(q=>sel.has(q.s)).length;
+  $('count').textContent=n+' questions selected';
+  $('go').disabled=!n;
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(list){
+  let mc=list.filter(q=>!q.w), wr=list.filter(q=>q.w);
+  if($('shuf').checked)mc=shuffle(mc);
+  set=mc.concat(wr);
+  i=0;right=0;graded=0;missed=[];
+  show('quiz');render();
+}
+function show(id){for(const s of ['start','quiz','done'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function render(){
+  const q=set[i];answered=false;
+  $('sec').textContent=S[q.s];
+  $('num').textContent=(i+1)+' of '+set.length;
+  $('qt').textContent=q.q;
+  $('fb').className='fb';$('nx').hidden=true;
+  $('prog').style.width=(i/set.length*100)+'%';
+  if(q.w){
+    cur={q};$('opts').innerHTML='';$('wr').hidden=false;$('ta').value='';$('show').hidden=false;
+    return;
+  }
+  $('wr').hidden=true;
+  const order=q.k?q.o.map((t,n)=>n):shuffle(q.o.map((t,n)=>n));
+  cur={q,order};
+  $('opts').innerHTML=order.map((n,p)=>`<button class="opt" data-p="${p}"><b>${p+1}</b><span></span></button>`).join('');
+  [...$('opts').querySelectorAll('.opt span')].forEach((sp,p)=>sp.textContent=q.o[order[p]]);
+}
+function reveal(){
+  if(answered)return;answered=true;
+  const fb=$('fb');fb.className='fb show info';
+  fb.innerHTML='<strong>Sample answer</strong><span></span>';
+  fb.lastChild.textContent=cur.q.ans;
+  $('show').hidden=true;nextBtn();
+}
+function nextBtn(){$('nx').hidden=false;$('nx').textContent=i+1<set.length?'Next':'See results';$('nx').focus()}
+function pick(p){
+  if(answered||cur.q.w)return;answered=true;
+  const {q,order}=cur, btns=[...$('opts').children], good=order.indexOf(q.a), ok=p===good;
+  btns.forEach(b=>b.disabled=true);
+  btns[good].classList.add('ok');
+  graded++;
+  if(!ok){btns[p].classList.add('bad');missed.push(q)}else right++;
+  const fb=$('fb');fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<strong></strong><span></span>';
+  fb.firstChild.textContent=ok?'Correct!':'Not quite. Answer: '+q.o[q.a];
+  fb.lastChild.textContent=q.e;
+  nextBtn();
+}
+function next(){if(!answered)return;i++;i<set.length?render():finish()}
+function finish(){
+  $('prog').style.width='100%';
+  if(graded){
+    const pct=Math.round(right/graded*100);
+    $('pct').textContent=pct+'%';
+    $('raw').textContent=right+' of '+graded+' correct'+(pct>=90?' · Exam ready.':pct>=75?' · Close. Hit the misses again.':' · Keep studying the misses.');
+  }else{$('pct').textContent='Done';$('raw').textContent='Written practice finished.'}
+  const by={};set.filter(q=>!q.w).forEach(q=>{by[q.s]=by[q.s]||[0,0];by[q.s][1]++;if(!missed.includes(q))by[q.s][0]++});
+  $('secs').innerHTML=keys.filter(k=>by[k]).map(k=>`<div class="sec"><span>${S[k]}</span><span>${by[k][0]}/${by[k][1]}</span><div class="meter"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('');
+  $('mh').hidden=$('retry').hidden=!missed.length;
+  $('miss').innerHTML=missed.map(()=>'<li><div></div><em></em></li>').join('');
+  [...$('miss').children].forEach((li,n)=>{const q=missed[n];li.firstChild.textContent=q.q;li.lastChild.textContent='→ '+q.o[q.a]});
+  show('done');
+}
+
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;
+  if(s==='all'){const mc=keys.filter(k=>k!=='W');const all=mc.every(k=>sel.has(k));mc.forEach(k=>all?sel.delete(k):sel.add(k))}
+  else sel.has(s)?sel.delete(s):sel.add(s);
+  chips();
+});
+$('go').addEventListener('click',()=>begin(Q.filter(q=>sel.has(q.s))));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.p)});
+$('show').addEventListener('click',reveal);
+$('nx').addEventListener('click',next);
+$('retry').addEventListener('click',()=>begin(missed));
+$('again').addEventListener('click',()=>{show('start');$('prog').style.width='0'});
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.tagName==='TEXTAREA')return;
+  const n=parseInt(e.key,10);
+  if(cur&&!cur.q.w&&n>=1&&n<=cur.q.o.length&&!answered)pick(n-1);
+  else if(e.key==='Enter'&&answered){e.preventDefault();next()}
+});
+chips();
+}
+</script>
+</body>
+</html>
