@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theology Practice Test</title>
+<meta name="claude:search" content="A multiple-choice practice test for a first-semester theology exam covering Old Testament covenants, the Exodus, the judges and kings of Israel, the prophets, and the miracles of Jesus. The student picks sections, answers one question at a time with instant feedback and a short explanation, then sees a score by section and can retry the ones they missed. Looks like a clean exam booklet with a deep wine header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging exam booklet for a high-schooler.
+   IDEA: a printed exam booklet that grades itself as you go.
+   PICTURE: the question card itself, large, with tappable answers.
+   COLOUR and TYPE: white page, deep wine band, olive accent; Spectral titles, Source Sans 3 body.
+   LAYOUT: band header, then one centered column (max 720px). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121a);--ink:light-dark(#1d1820,#efe9f0);--mute:light-dark(#625a66,#b3a9b6);--band:light-dark(#5c1a35,#3a1022);--bandInk:#fff;--card:light-dark(#faf7f9,#211b25);--line:light-dark(#e4dce2,#3a3140);--ok:light-dark(#1f7a4a,#5fd39a);--okBg:light-dark(#e6f5ec,#123323);--bad:light-dark(#b3261e,#ff8a80);--badBg:light-dark(#fdeceb,#3a1513);--acc:light-dark(#5c1a35,#f0a6c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bandInk);padding:28px 0 26px}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{margin:8px 0 0;opacity:.85;font-size:16px}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+</style>
+<header><div class="wrap">
+<h1>Theology Practice Test</h1>
+<p id="sub">1st Semester Exam · Lessons 12–16 + Memory Work</p>
+<div class="bar"><i id="prog"></i></div>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0 22px;font-size:16px}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.big{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;font-size:18px}
+.big:disabled{opacity:.4}
+.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.q{font-size:clamp(21px,3.6vw,26px);margin:12px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--line)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}
+.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}
+.opt.bad b{background:var(--bad);color:var(--bg)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}
+.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:18px}
+.score{font-family:Spectral,Georgia,serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--acc)}
+.secs{display:grid;gap:8px;margin:20px 0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.sec span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.miss{list-style:none;padding:0;margin:12px 0 24px;display:grid;gap:10px}
+.miss li{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.btns{display:grid;gap:10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+
+<section id="start">
+<h2 style="font-size:28px">Pick what to practice</h2>
+<div class="chips" id="chips"></div>
+<label class="row"><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+<button class="big" id="go">Start</button>
+<p class="note" id="count"></p>
+<p class="note">Questions 84–88 weren't in the photos of the study guide, so they're not included. Memory verses use the NIV wording that matches the guide.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="card">
+<div class="meta"><span id="sec"></span><span id="num"></span></div>
+<h3 class="q" id="qt"></h3>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="big next" id="nx" hidden>Next</button>
+</div>
+<p class="note">Tip: keys 1–4 pick an answer, Enter goes next.</p>
+</section>
+
+<section id="done" hidden>
+<div class="card">
+<div class="score" id="pct"></div>
+<p id="raw" style="margin:6px 0 0;font-weight:600"></p>
+<div class="secs" id="secs"></div>
+</div>
+<h2 style="font-size:24px;margin:28px 0 4px" id="mh">Review what you missed</h2>
+<ul class="miss" id="miss"></ul>
+<div class="btns">
+<button class="big" id="retry">Retry the ones I missed</button>
+<button class="big ghost" id="again">Back to start</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const TF=['True','False'];
+const POW=['Power over nature','Power over death','Power over Satan','Power over sickness'];
+const MATCH=['A. Nehemiah','B. Jeremiah','C. Jeroboam','D. Isaiah','E. Hosea','F. King Zedekiah','G. King Rehoboam','H. Amos'];
+const S={12:'Lesson 12',13:'Lesson 13',14:'Lesson 14',15:'Lesson 15',16:'Lesson 16',M:'Memory Work'};
+// k:1 = keep option order. a = index of correct option.
+const Q=[
+[12,'#17 What does “redeem” mean?',['To buy back or rescue by paying a price','To make a special promise','To punish someone for sin','To give someone a new name'],0,'Redeem = buy back / set free by paying a price. Jesus paid the price to rescue us from sin.'],
+[12,'#18 What is a covenant?',['A special promise (a binding agreement)','To buy something back','A large stone temple','A messenger from God'],0,'A covenant is a special promise or agreement, like the ones God made with Noah, Abraham and David.'],
+[12,'#19–25 Number the events 1–7. Where does “Satan entered the garden and tempted Eve” go?',['1','2','3','4'],0,'It all starts with Satan tempting Eve (Genesis 3).',1],
+[12,'Where does “Disharmony and sin entered God’s perfect creation” go?',['1','2','3','4'],1,'Right after Adam and Eve disobeyed, sin entered creation.',1],
+[12,'Where does “God made a promise to one day send a Savior who would defeat Satan” go?',['2','3','4','5'],1,'After the fall, God promised a Savior who would crush the serpent (Genesis 3:15).',1],
+[12,'Where does “Evil people populated the earth, causing God to decide to destroy them all” go?',['3','4','5','6'],1,'Wickedness spread before the flood (Genesis 6).',1],
+[12,'Where does “God made a covenant with Noah” go?',['4','5','6','7'],1,'After the flood (Genesis 9).',1],
+[12,'Where does “God’s covenant with Abraham included many descendants” go?',['4','5','6','7'],2,'Abraham comes after Noah (Genesis 12, 15, 17).',1],
+[12,'Where does “The Messiah was born through the lineage of Abraham, Isaac, and Jacob” go?',['4','5','6','7'],3,'Jesus’ birth is last. Full order: 19=1, 22=2, 21=3, 20=4, 23=5, 24=6, 25=7.',1],
+[12,'#26 What was God’s covenant with Noah, and its symbol?',['Never again destroy the earth with a flood. Symbol: the rainbow','Many descendants. Symbol: the stars','The land of Canaan. Symbol: a stone altar','The Ten Commandments. Symbol: stone tablets'],0,'Genesis 9:11–13. God set the rainbow in the clouds as the sign.'],
+[12,'#27 What was God’s covenant with Abraham and Isaac?',['Make him a great nation with many descendants and land, and bless all nations through his family. God repeated it to Isaac','Never flood the earth again','A king from his family would rule forever','He would lead the Hebrews out of Egypt'],0,'Genesis 12, 15, 17. God confirmed the same promise to Isaac in Genesis 26:3–4.'],
+[12,'#28 How did Joseph’s brothers’ evil deeds end up saving many people?',['They sold him into slavery, but God raised him to power in Egypt, where he stored grain and saved many from famine','They threw him in a pit, and he became a prophet who warned the Hebrews to leave Egypt','They lied to their father, so Jacob moved the family to Canaan','They sold him, and he led an army to defeat Pharaoh'],0,'“You intended to harm me, but God intended it for good… the saving of many lives” (Genesis 50:20).'],
+
+[13,'#29 The Egyptians killed all their babies.',TF,1,'False. Pharaoh ordered the Hebrew baby boys killed (Exodus 1:22), not all babies.',1],
+[13,'#30 After God sent the first plague to Egypt, Pharaoh let the Hebrews go free.',TF,1,'False. It took ten plagues. Pharaoh let them go after the death of the firstborn.',1],
+[13,'#31 The death angel passed over the Hebrew houses when he saw blood over their doors.',TF,0,'True. That’s the Passover (Exodus 12:13).',1],
+[13,'#32 The Hebrews crossed over the Red Sea in boats that God provided.',TF,1,'False. God parted the sea and they walked on dry ground (Exodus 14:22).',1],
+[13,'#33 Two months after the Hebrews crossed the Red Sea, they arrived in the Sinai desert and camped at the base of Mount Sinai.',TF,0,'True. Exodus 19:1 says they arrived in the third month after leaving Egypt, about two months later.',1],
+[13,'#34 God gave Moses the Ten Commandments on top of Mount Sinai.',TF,0,'True (Exodus 19–20, 24:12).',1],
+[13,'#35 God told the Hebrews to make a tabernacle where he would live among them.',TF,0,'True. “Have them make a sanctuary for me, and I will dwell among them” (Exodus 25:8).',1],
+[13,'#36 The tabernacle was a large temple made of stone.',TF,1,'False. It was a portable tent. The stone temple came later under Solomon.',1],
+[13,'#37 After the tabernacle was completed, God’s glory filled it.',TF,0,'True (Exodus 40:34).',1],
+[13,'#38 A pillar of fire allowed the Israelites to travel to Canaan at night.',TF,0,'True. Cloud by day, fire by night (Exodus 13:21).',1],
+[13,'#39 Who were the three fathers of the nation of Israel?',['Abraham, Isaac, Jacob','Abraham, Moses, David','Noah, Abraham, Moses','Isaac, Jacob, Joseph'],0,'The patriarchs: Abraham, his son Isaac, and Isaac’s son Jacob (renamed Israel).'],
+[13,'#40–44 Cycle of sin, starting with peace. What step is “obedience and peace”?',['1','2','3','4','5'],0,'Order: 1 obedience and peace → 2 sin and disobedience → 3 judgment and punishment → 4 repentance → 5 deliverance.',1],
+[13,'Cycle of sin: what step is “sin and disobedience”?',['1','2','3','4','5'],1,'Peace → sin → judgment → repentance → deliverance.',1],
+[13,'Cycle of sin: what step is “judgment and punishment”?',['1','2','3','4','5'],2,'Peace → sin → judgment → repentance → deliverance.',1],
+[13,'Cycle of sin: what step is “repentance”?',['1','2','3','4','5'],3,'Peace → sin → judgment → repentance → deliverance.',1],
+[13,'Cycle of sin: what step is “deliverance”?',['1','2','3','4','5'],4,'Deliverance comes last, then the cycle goes back to peace. Answers: 40=4, 41=3, 42=5, 43=1, 44=2.',1],
+
+[14,'#45 Who was the last judge of Israel?',['Samuel','Samson','Gideon','Deborah'],0,'Samuel was the last judge and anointed Israel’s first two kings.'],
+[14,'#46 Name the first three kings of Israel.',['Saul, David, Solomon','David, Solomon, Rehoboam','Saul, Samuel, David','Saul, Solomon, David'],0,'Saul first, then David, then David’s son Solomon.'],
+[14,'#47 Which king was from the tribe of Benjamin?',['Saul','David','Solomon','Jeroboam'],0,'Saul was a Benjamite (1 Samuel 9:1–2). David and Solomon were from Judah.'],
+[14,'#48 Which king did God make an everlasting covenant with?',['David','Saul','Solomon','Hezekiah'],0,'God promised David his kingdom would last forever (2 Samuel 7:16), fulfilled in Jesus.'],
+[14,'#49 Which king built the temple in Jerusalem?',['Solomon','David','Saul','Rehoboam'],0,'David wanted to, but God chose Solomon to build it (1 Kings 6).'],
+[14,'#50 Samuel was glad that the elders of Israel had asked for a king.',TF,1,'False. Samuel was displeased (1 Samuel 8:6).',1],
+[14,'#51 Saul disobeyed God by offering a sacrifice instead of waiting for Samuel.',TF,0,'True (1 Samuel 13:8–14).',1],
+[14,'#52 God told Saul to destroy the Amalekites, their animals, and their king.',TF,0,'True (1 Samuel 15:3). Saul disobeyed by sparing King Agag and the best animals.',1],
+[14,'#53 David trusted and revered God.',TF,0,'True. David was “a man after God’s own heart.”',1],
+[14,'#54 David had 10 brothers.',TF,1,'False. Jesse had eight sons, so David had 7 brothers (1 Samuel 16:10–11).',1],
+[14,'#55 God chose David to be the second king of Amalekites.',TF,1,'False. David was the second king of Israel. The Amalekites were Israel’s enemies.',1],
+[14,'#56 King Saul became jealous of David and tried to kill him.',TF,0,'True (1 Samuel 18).',1],
+[14,'#57 David instructed Solomon to obey God’s laws.',TF,0,'True (1 Kings 2:1–3).',1],
+[14,'#58 Solomon always obeyed God.',TF,1,'False. Later his foreign wives turned his heart to other gods (1 Kings 11).',1],
+[14,'#59 God limited Solomon’s son to rule only Judah.',TF,0,'True. Because of Solomon’s sin the kingdom split; his son Rehoboam kept only Judah (1 Kings 11–12).',1],
+
+[15,'#60 What is the definition of a prophet?',['A person God chose to speak His messages to His people','A king chosen by God to rule Israel','A priest who offered sacrifices in the temple','A judge who led Israel into battle'],0,'Prophets were God’s messengers, often warning people to turn back to Him.'],
+[15,'#61 Match: “His captors killed his sons and then blinded him.”',[5,0,6,2],0,'King Zedekiah, Judah’s last king, captured by Babylon (2 Kings 25:7).',2],
+[15,'#62 Match: “He became the first king of the northern kingdom of Israel.”',[2,6,5,7],0,'Jeroboam led the ten northern tribes after the split (1 Kings 12:20).',2],
+[15,'#63 Match: “He prophesied the people would be captives for 70 years.”',[1,3,4,7],0,'Jeremiah (Jeremiah 25:11).',2],
+[15,'#64 Match: “He listened to the man of God and decided not to attack his relatives.”',[6,2,5,0],0,'Rehoboam listened to Shemaiah and didn’t fight the northern tribes (1 Kings 12:21–24).',2],
+[15,'#65 Match: “He was a prophet to Israel, a shepherd, and a farmer.”',[7,4,3,1],0,'Amos was a shepherd and took care of sycamore-fig trees (Amos 7:14).',2],
+[15,'#66 Match: “He was a cupbearer to the king.”',[0,1,6,2],0,'Nehemiah was cupbearer to King Artaxerxes (Nehemiah 1:11).',2],
+[15,'#67 Match: “He was the prophet whose name means salvation.”',[4,3,7,1],0,'Hosea’s name means “salvation.” (Isaiah means “the Lord is salvation,” but Isaiah is the answer to #68.)',2],
+[15,'#68 Match: “He spoke about the coming Savior and told King Hezekiah to listen to the Lord.”',[3,1,4,7],0,'Isaiah prophesied about the Messiah and advised Hezekiah (Isaiah 7, 9, 37).',2],
+[15,'#69 God punished the Israelites because they ____ other gods.',['worshiped','rejected'],0,'They worshiped idols and other gods.',1],
+[15,'#70 God sent his prophets to ____ his people.',['lead','warn','bless'],1,'Prophets warned the people to turn from sin.',1],
+[15,'#71 The kingdom of Judah ____ the kingdom of Israel because it had some good kings who obeyed the Lord.',['was destroyed by','lasted longer than'],1,'Israel fell to Assyria in 722 BC; Judah lasted until Babylon in 586 BC.',1],
+[15,'#72 The kingdom of Israel only had ____ rulers.',['good','evil'],1,'Every king of the northern kingdom did evil in God’s sight.',1],
+[15,'#73 After the Israelites rebuilt Jerusalem, ____ prophets spoke God’s messages.',['many','no'],1,'About 400 “silent years” followed until the New Testament.',1],
+[15,'#74 The silent period ended when God sent ____ to speak to Mary.',['Nehemiah','Gabriel'],1,'The angel Gabriel announced Jesus’ birth (Luke 1:26–31).',1],
+
+[16,'#75 Jesus refused to give in to the devil’s temptations.',POW,2,'Power over Satan (Matthew 4).',1],
+[16,'#76 Jesus healed a paralyzed man.',POW,3,'Power over sickness (Mark 2).',1],
+[16,'#77 Jesus walked on the sea.',POW,0,'Power over nature (Matthew 14:25).',1],
+[16,'#78 Jesus cast demons out of two men.',POW,2,'Power over Satan (Matthew 8:28–32).',1],
+[16,'#79 Jesus rose from the dead.',POW,1,'Power over death.',1],
+[16,'#80 Jesus raised a young man from death.',POW,1,'Power over death: the widow’s son at Nain (Luke 7:11–15).',1],
+[16,'#81 Jesus called Peter out onto the sea.',POW,0,'Power over nature (Matthew 14:29).',1],
+[16,'#82 Jesus touched the high priest’s slave’s ear and healed it.',POW,3,'Power over sickness/injury (Luke 22:51).',1],
+[16,'#83 Jesus healed the blind, deaf, and people with diseases.',POW,3,'Power over sickness.',1],
+
+['M','Psalm 119:89 — “Your ____, Lord, is ____ …”',['word / eternal','law / holy','love / faithful','name / great'],0,'“Your word, Lord, is eternal…” (NIV)'],
+['M','Psalm 119:89 — “… it ____ firm in the ____.”',['stands / heavens','stays / earth','remains / temple','holds / hearts'],0,'“…it stands firm in the heavens.”'],
+['M','Psalm 119:90 — “Your ____ continues through all ____ …”',['faithfulness / generations','love / nations','mercy / ages','word / time'],0,'“Your faithfulness continues through all generations…”'],
+['M','Psalm 119:90 — “… you established the ____, and it ____.”',['earth / endures','heavens / stands','mountains / remains','world / lasts'],0,'“…you established the earth, and it endures.”'],
+['M','Galatians 6:8 — “Whoever ____ to please their ____ …”',['sows / flesh','works / body','lives / heart','plants / self'],0,'“Whoever sows to please their flesh…” (NIV)'],
+['M','Galatians 6:8 — “… from the flesh will reap ____.”',['destruction','death','nothing','sorrow'],0,'“…from the flesh will reap destruction.”'],
+['M','Galatians 6:8 — “… whoever sows to ____ the Spirit, from the ____ will reap ____ life.”',['please / Spirit / eternal','serve / Lord / new','follow / heart / good','honor / Father / everlasting'],0,'“…whoever sows to please the Spirit, from the Spirit will reap eternal life.”']
+].map(([s,q,o,a,e,k],i)=>{
+  if(k===2){o=o.map(n=>MATCH[n]);}
+  return{id:i,s:String(s),q,o,a,e,k:!!k}
+});
+
+const $=id=>document.getElementById(id);
+const sel=new Set(Object.keys(S));
+let set=[],i=0,right=0,missed=[],answered=false,cur=null;
+
+function chips(){
+  const all=sel.size===Object.keys(S).length;
+  $('chips').innerHTML=`<button class="chip" data-s="all" aria-pressed="${all}">All</button>`+
+    Object.entries(S).map(([k,v])=>`<button class="chip" data-s="${k}" aria-pressed="${sel.has(k)}">${v}</button>`).join('');
+  const n=Q.filter(q=>sel.has(q.s)).length;
+  $('count').textContent=n+' questions selected';
+  $('go').disabled=!n;
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(list){
+  set=$('shuf').checked?shuffle(list):list.slice();
+  i=0;right=0;missed=[];
+  show('quiz');render();
+}
+function show(id){for(const s of ['start','quiz','done'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function render(){
+  const q=set[i];answered=false;
+  const order=q.k?q.o.map((t,n)=>n):shuffle(q.o.map((t,n)=>n));
+  cur={q,order};
+  $('sec').textContent=S[q.s];
+  $('num').textContent=(i+1)+' of '+set.length;
+  $('qt').textContent=q.q;
+  $('opts').innerHTML=order.map((n,p)=>`<button class="opt" data-p="${p}"><b>${p+1}</b><span></span></button>`).join('');
+  [...$('opts').querySelectorAll('.opt span')].forEach((sp,p)=>sp.textContent=q.o[order[p]]);
+  $('fb').className='fb';$('nx').hidden=true;
+  $('prog').style.width=(i/set.length*100)+'%';
+}
+function pick(p){
+  if(answered)return;answered=true;
+  const {q,order}=cur, btns=[...$('opts').children], good=order.indexOf(q.a), ok=p===good;
+  btns.forEach(b=>b.disabled=true);
+  btns[good].classList.add('ok');
+  if(!ok){btns[p].classList.add('bad');missed.push(q)}else right++;
+  const fb=$('fb');fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<strong></strong><span></span>';
+  fb.firstChild.textContent=ok?'Correct!':'Not quite. Answer: '+q.o[q.a];
+  fb.lastChild.textContent=q.e;
+  $('nx').hidden=false;$('nx').textContent=i+1<set.length?'Next':'See results';$('nx').focus();
+}
+function next(){if(!answered)return;i++;i<set.length?render():finish()}
+function finish(){
+  $('prog').style.width='100%';
+  const pct=Math.round(right/set.length*100);
+  $('pct').textContent=pct+'%';
+  $('raw').textContent=right+' of '+set.length+' correct'+(pct>=90?' · Exam ready.':pct>=75?' · Close. Hit the misses again.':' · Keep studying the misses.');
+  const by={};set.forEach(q=>{by[q.s]=by[q.s]||[0,0];by[q.s][1]++});
+  set.forEach(q=>{if(!missed.includes(q))by[q.s][0]++});
+  $('secs').innerHTML=Object.keys(S).filter(k=>by[k]).map(k=>`<div class="sec"><span>${S[k]}</span><span>${by[k][0]}/${by[k][1]}</span><div class="meter"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('');
+  $('mh').hidden=$('retry').hidden=!missed.length;
+  $('miss').innerHTML=missed.map(()=>'<li><div></div><em></em></li>').join('');
+  [...$('miss').children].forEach((li,n)=>{const q=missed[n];li.firstChild.textContent=q.q;li.lastChild.textContent='→ '+q.o[q.a]});
+  show('done');
+}
+
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;
+  if(s==='all'){const all=sel.size===Object.keys(S).length;sel.clear();if(!all)Object.keys(S).forEach(k=>sel.add(k))}
+  else sel.has(s)?sel.delete(s):sel.add(s);
+  chips();
+});
+$('go').addEventListener('click',()=>begin(Q.filter(q=>sel.has(q.s))));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.p)});
+$('nx').addEventListener('click',next);
+$('retry').addEventListener('click',()=>begin(missed));
+$('again').addEventListener('click',()=>{show('start');$('prog').style.width='0'});
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden)return;
+  const n=parseInt(e.key,10);
+  if(n>=1&&n<=cur.q.o.length&&!answered)pick(n-1);
+  else if(e.key==='Enter'&&answered){e.preventDefault();next()}
+});
+chips();
+}
+</script>
+</body>
+</html>
