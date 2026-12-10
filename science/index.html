@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Midterm Practice</title>
+<meta name="claude:search" content="A sixth-grade science midterm practice test on the scientific method and ecosystems: graphs, variables, resources, organism interactions, succession, photosynthesis, cellular respiration, food webs, cycles of matter, biodiversity and ecosystem services. Students pick lessons, answer multiple-choice questions with instant feedback, then type written answers and compare them to samples. Clean exam booklet with a deep teal header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging exam booklet for a high-schooler.
+   IDEA: a field-notebook exam booklet that grades itself as you go.
+   PICTURE: the question card itself, large, with tappable answers.
+   COLOUR and TYPE: white page, deep teal band; Spectral titles, Source Sans 3 body.
+   LAYOUT: band header, then one centered column (max 720px). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111816);--ink:light-dark(#18201d,#e8f0ec);--mute:light-dark(#56635d,#a7b6ae);--band:light-dark(#0b4f5c,#072c33);--bandInk:#fff;--card:light-dark(#f4f9fa,#15201f);--line:light-dark(#dbe5e0,#2d3a34);--ok:light-dark(#1f7a4a,#5fd39a);--okBg:light-dark(#e6f5ec,#123323);--bad:light-dark(#b3261e,#ff8a80);--badBg:light-dark(#fdeceb,#3a1513);--acc:light-dark(#0b4f5c,#7fd6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bandInk);padding:28px 0 26px}
+header h1{font-size:clamp(28px,6vw,42px)}
+header p{margin:8px 0 0;opacity:.85;font-size:16px}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+</style>
+<header><div class="wrap">
+<h1>Science Midterm Practice</h1>
+<p>Science 6 · Scientific Method + Ecosystems Lessons 1–10</p>
+<div class="bar"><i id="prog"></i></div>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0 22px;font-size:16px}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.big{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;font-size:18px}
+.big:disabled{opacity:.4}
+.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.q{font-size:clamp(20px,3.4vw,25px);margin:12px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--line)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}
+.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}
+.opt.bad b{background:var(--bad);color:var(--bg)}
+textarea{width:100%;min-height:130px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;resize:vertical}
+.reveal{margin-top:12px}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}.fb.info{background:var(--line)}
+.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:18px}
+.score{font-family:Spectral,Georgia,serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--acc)}
+.secs{display:grid;gap:8px;margin:20px 0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.sec span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.miss{list-style:none;padding:0;margin:12px 0 24px;display:grid;gap:10px}
+.miss li{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.btns{display:grid;gap:10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+
+<section id="start">
+<h2 style="font-size:28px">Pick what to practice</h2>
+<div class="chips" id="chips"></div>
+<label class="row"><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+<button class="big" id="go">Start</button>
+<p class="note" id="count"></p>
+<p class="note">“Written answers” has the study guide’s short-answer questions and the mangrove paragraph. Type your answer first, then tap to see a sample. Those aren’t scored. Answers follow your TCi <i>Bring Science Alive!</i> lessons.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="card">
+<div class="meta"><span id="sec"></span><span id="num"></span></div>
+<h3 class="q" id="qt"></h3><div id="pic"></div>
+<div class="opts" id="opts"></div>
+<div id="wr" hidden><textarea id="ta" placeholder="Type your answer here first…"></textarea><button class="big ghost reveal" id="show">Show sample answer</button></div>
+<div class="fb" id="fb"></div>
+<button class="big next" id="nx" hidden>Next</button>
+</div>
+<p class="note">Tip: keys 1–4 pick an answer, Enter goes next.</p>
+</section>
+
+<section id="done" hidden>
+<div class="card">
+<div class="score" id="pct"></div>
+<p id="raw" style="margin:6px 0 0;font-weight:600"></p>
+<div class="secs" id="secs"></div>
+</div>
+<h2 style="font-size:24px;margin:28px 0 4px" id="mh">Review what you missed</h2>
+<ul class="miss" id="miss"></ul>
+<div class="btns">
+<button class="big" id="retry">Retry the ones I missed</button>
+<button class="big ghost" id="again">Back to start</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const BAR='<svg viewBox="0 0 320 200" width="100%" style="max-width:420px;display:block;margin:0 0 16px" role="img" aria-label="Bar graph: Scores on a basic math test. 40:1 student, 50:2, 60:4, 70:3, 80:6, 90:2"><text x="170" y="14" font-size="12" text-anchor="middle" fill="currentColor">Scores on a basic math test</text><g stroke="currentColor" stroke-opacity=".25">'+[1,2,3,4,5,6,7].map(n=>`<line x1="40" x2="300" y1="${170-n*20}" y2="${170-n*20}"/>`).join('')+'</g><g font-size="10" fill="currentColor">'+[0,1,2,3,4,5,6,7].map(n=>`<text x="30" y="${174-n*20}" text-anchor="end">${n}</text>`).join('')+'</g>'+[[40,1],[50,2],[60,4],[70,3],[80,6],[90,2]].map(([s,v],k)=>`<rect x="${52+k*41}" y="${170-v*20}" width="26" height="${v*20}" fill="#2a8fa6"/><text x="${65+k*41}" y="184" font-size="10" text-anchor="middle" fill="currentColor">${s}</text>`).join('')+'<line x1="40" x2="300" y1="170" y2="170" stroke="currentColor"/><text x="170" y="198" font-size="11" text-anchor="middle" fill="currentColor">Score</text><text x="10" y="100" font-size="11" text-anchor="middle" fill="currentColor" transform="rotate(-90 10 100)">Number of students</text></svg>';
+const WEB='<p style="margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--line);font-size:15px">Food web: <b>grass → grasshopper → bird → owl</b> and <b>grass → mouse → owl</b> (arrows point toward the eater)</p>';
+const TF=['True','False'];
+const REL=['Predation','Mutualism','Commensalism','Parasitism'];
+const S={M:'Scientific Method',L1:'L1 Resources',L2:'L2 Interactions',L3:'L3 Changing Ecosystems',L4:'L4 Photosynthesis',L5:'L5 Using Stored Energy',L6:'L6 Food Webs',L7:'L7 Cycles of Matter',L8:'L8 Biodiversity',L9:'L9–10 Healthy Ecosystems',W:'Written answers'};
+// [section, question, options, correctIndex, explanation, keepOrder, picture]
+const RAW=[
+['M','In an experiment, which variable does the scientist CHANGE on purpose?',['Independent variable','Dependent variable','Control','Hypothesis'],0,'The independent variable is the one you change. The dependent variable is what you measure to see what happens.'],
+['M','Ella tests whether the amount of sunlight changes how tall bean plants grow. What is the DEPENDENT variable?',['Plant height','Amount of sunlight','Type of bean','The pots'],0,'You measure plant height to see the effect, so it depends on the sunlight. Sunlight is the independent variable.'],
+['M','Same experiment: what is the INDEPENDENT variable?',['Amount of sunlight','Plant height','Number of leaves measured','The ruler'],0,'Sunlight is what Ella changes on purpose.'],
+['M','What is a hypothesis?',['A testable prediction about what will happen in an experiment','The final answer to an experiment','A list of materials','A graph of the results'],0,'A hypothesis is a testable prediction, often written as “If… then… because…”.'],
+['M','Which is QUANTITATIVE data?',['The plant grew 12 cm','The leaves were bright green','The flower smelled sweet','The soil felt dry'],0,'Quantitative = numbers you can measure or count. The others are descriptions (qualitative).'],
+['M','Which is QUALITATIVE data?',['The water turned cloudy','The water was 22°C','There were 15 fish','The tank holds 40 liters'],0,'Qualitative = describes qualities (color, smell, texture) without numbers.'],
+['M','Look at the graph. How many students scored 80?',['6','4','5','8'],0,'The bar above 80 reaches 6.',1,BAR],
+['M','Look at the graph. Which score did the MOST students get?',['80','60','90','40'],0,'80 has the tallest bar (6 students).',1,BAR],
+['M','Look at the graph. How many students scored 60?',['4','3','2','6'],0,'The bar above 60 reaches 4.',1,BAR],
+['M','You want to show how a puppy’s weight changes every week for 10 weeks. Which graph is best?',['Line graph','Bar graph','Pie chart','No graph'],0,'Line graphs show change over time. Bar graphs compare separate groups or categories.'],
+['M','You want to compare how many students like pizza, tacos and burgers. Which graph is best?',['Bar graph','Line graph','Neither','Both are the same'],0,'Bar graphs compare categories. There is no “over time” here.'],
+
+['L1','What is a resource?',['Any material or energy living things need to survive, grow and reproduce','Only food','Only water','Anything humans buy'],0,'TCi definition: any material or energy needed by living things to survive, grow, and reproduce.'],
+['L1','What is an organism?',['An individual living thing','A group of the same species','All living things on Earth','A nonliving resource'],0,'An organism is one individual living thing, like one horse.'],
+['L1','Which is a NONLIVING resource?',['Water','Grass','Insects','Other animals'],0,'Water, sunlight, air and soil are nonliving resources. Plants and animals are living resources.'],
+['L1','Two groups of birds need the same limited seeds. What is this interaction?',['Competition','Mutualism','Commensalism','Succession'],0,'When living things need the same limited resource, competition arises.'],
+['L1','When a resource like water is very limited, what usually happens to a population?',['It decreases, because fewer individuals can survive','It grows bigger','Nothing changes','It turns into a new species'],0,'Competition over limited resources limits how many can survive. Sparse resources cause a decrease in population size.'],
+['L1','A group of the same species living and reproducing in the same area is a…',['Population','Organism','Biome','Biosphere'],0,'Population = same species, same area.'],
+['L1','In competition, both organisms are harmed.',TF,0,'True. Both lose some of the resource they need.',1],
+
+['L2','An owl catches and eats a mouse. What type of relationship is this?',REL,0,'Predation: the predator benefits by eating the prey.',1],
+['L2','Bees get nectar from flowers and carry pollen so the flowers can make seeds. Both benefit. This is…',REL,1,'Mutualism: both species benefit.',1],
+['L2','Barnacles ride on a whale to reach food. The whale is not helped or hurt. This is…',REL,2,'Commensalism: one benefits, the other is unaffected (TCi’s own example uses barnacles).',1],
+['L2','A tick feeds on a dog’s blood. The tick benefits; the dog is harmed but not killed. This is…',REL,3,'Parasitism: one benefits, the other is harmed but usually not killed.',1],
+['L2','How is parasitism different from predation?',['A parasite usually doesn’t kill its host; a predator kills and eats its prey','There is no difference','In parasitism both benefit','Predators are always smaller'],0,'Both help one species and harm the other, but parasites usually keep the host alive.'],
+['L2','A clownfish hides in a sea anemone for protection and keeps the anemone clean. Both benefit. This is…',REL,1,'Both benefit = mutualism.',1],
+['L2','If a wolf population grows, what will most likely happen to the moose (prey) population after a while?',['It will decrease','It will increase','It will stay the same','Moose will eat the wolves'],0,'From the Isle Royale example: more wolves → fewer moose over time.'],
+
+['L3','What is ecological succession?',['The predictable way ecosystems change from one type to another over time','A sudden volcano eruption','When a species goes extinct','A food chain'],0,'TCi definition: the predictable way that ecosystems change from one type to another over time.'],
+['L3','Which is a SUDDEN change to an ecosystem?',['A forest fire','A pond slowly filling in with soil over 1,000 years','Trees slowly growing taller','A glacier slowly melting'],0,'Fires, volcanoes, hurricanes and floods are sudden. The others happen gradually.'],
+['L3','After a forest fire, how does the ecosystem recover?',['Through succession: small hardy plants grow first, then shrubs, then trees, and animals return','It never recovers','Trees grow back the next day','Only humans can replant it'],0,'Ecosystems recover from sudden events through ecological succession, step by step over many years.'],
+['L3','Beavers build a dam that turns a stream into a pond. This shows that…',['Living things can change the nonliving parts of an ecosystem','Only weather changes ecosystems','Beavers are producers','Nonliving things can’t change'],0,'The dam changes the water (nonliving), which changes which organisms can live there.'],
+['L3','A disease kills most of the rabbits in a field. What happens to the foxes that eat them?',['The fox population likely decreases','The foxes get bigger','Nothing happens','The foxes start eating grass'],0,'A change in one living part affects others that depend on it.'],
+
+['L4','What is matter?',['Anything that has mass and volume','Only food','Only energy from the sun','Only living things'],0,'TCi: matter is anything that has mass and volume.'],
+['L4','What is a producer?',['An organism that captures energy and matter from its surroundings to make sugars','An organism that eats other organisms','An organism that breaks down dead things','A nonliving resource'],0,'Producers (like plants) make their own food.'],
+['L4','All living things need ____ and energy to survive, grow and reproduce.',['matter','sunlight','oxygen','soil'],0,'Matter and energy.'],
+['L4','Which is the photosynthesis equation?',['carbon dioxide + water + energy → sugar + oxygen','sugar + oxygen → carbon dioxide + water + energy','water + oxygen → sugar','sugar + water → carbon dioxide'],0,'Photosynthesis: carbon dioxide + water + energy → sugar + oxygen.'],
+['L4','In photosynthesis, where does the MATTER come from?',['Carbon dioxide and water','Sunlight','Soil only','Oxygen'],0,'Producers use the matter in carbon dioxide and water.'],
+['L4','In photosynthesis, where does the ENERGY come from?',['Sunlight','Water','Soil','Sugar'],0,'Energy comes from the sun.'],
+['L4','What green pigment in chloroplasts absorbs energy from sunlight?',['Chlorophyll','Cellulose','Biomass','Mitochondria'],0,'Chlorophyll is the green pigment that absorbs light energy.'],
+
+['L5','What is a consumer?',['An organism that gets matter and energy by eating or absorbing other organisms','An organism that makes its own food','Sunlight','A nonliving resource'],0,'Consumers can’t make their own food. They eat or absorb other living things.'],
+['L5','Which is the cellular respiration equation?',['sugar + oxygen → carbon dioxide + water + energy','carbon dioxide + water + energy → sugar + oxygen','oxygen + water → sugar','sugar → oxygen + sunlight'],0,'Cellular respiration: sugar + oxygen → carbon dioxide + water + energy. It’s photosynthesis backwards.'],
+['L5','In cellular respiration, where does the ENERGY come from?',['The energy stored in sugar','Sunlight directly','Carbon dioxide','Water'],0,'Cells release the energy stored in the chemical bonds of sugar.'],
+['L5','Which organisms do cellular respiration?',['Both producers and consumers','Only animals','Only plants','Only decomposers'],0,'Both producers and consumers carry out cellular respiration.'],
+['L5','A tree and a squirrel trade gases. What does the TREE give the squirrel?',['Oxygen','Carbon dioxide','Sugar water','Nitrogen'],0,'Producers release oxygen from photosynthesis; consumers breathe it in.'],
+['L5','What does the SQUIRREL give back to the tree?',['Carbon dioxide','Oxygen','Sunlight','Chlorophyll'],0,'Consumers release carbon dioxide from respiration; producers use it for photosynthesis.'],
+
+['L6','In a food chain or food web, what do the arrows represent?',['The transfer of energy and matter from one organism to the one that eats it','Who is bigger','Which way the animals walk','Who is the predator’s friend'],0,'TCi: arrows represent the transfer of energy and matter. They point toward the eater.'],
+['L6','What’s the difference between a food chain and a food web?',['A food chain is one feeding path; a food web is many food chains connected together','They are the same','A food web only has plants','A food chain has no producers'],0,'Food webs are made up of many food chains.'],
+['L6','What is a decomposer?',['A consumer that gets energy and matter from wastes or remains and recycles nutrients','A producer','A top predator','A nonliving resource'],0,'Decomposers (like fungi and bacteria) break down dead things and recycle nutrients.'],
+['L6','Using the food web: owls eat mice. If owls disappear, what happens DIRECTLY to mice?',['Mice increase','Mice decrease','Nothing','Mice become producers'],0,'Direct effect: one population directly affects another. Fewer owls eating mice → more mice.',1,WEB],
+['L6','Using the food web: if the mouse population grows a lot, what could happen to grasshoppers?',['They could decrease, because more mice eat the grass grasshoppers need','They increase','Nothing','They turn into mice'],0,'Indirect effect: mice affect grasshoppers through a third population (grass).',1,WEB],
+['L6','A direct effect is when one population affects another through a third population.',TF,1,'False. That’s an INDIRECT effect. A direct effect is one population directly affecting another (like predator and prey).',1],
+['L6','About how much energy passes from one level of a trophic pyramid to the next?',['About 10%','About 50%','100%','About 90%'],0,'Only about 10 percent moves up each level. That’s why there are fewer top predators.'],
+['L6','Every food chain starts with a…',['Producer','Top predator','Decomposer','Consumer'],0,'Food chains always start with producers.'],
+
+['L7','What does the Law of Conservation of Matter say?',['In a closed system, the amount of matter stays the same; it can change form but isn’t created or destroyed','Matter disappears when things die','Matter is created by the sun','Animals make new matter when they eat'],0,'Matter is never lost from Earth’s ecosystems, but it does change form.'],
+['L7','Which process REMOVES carbon dioxide from the atmosphere?',['Photosynthesis by plants and other producers','Burning fossil fuels','Cellular respiration','Driving cars'],0,'Producers take in carbon dioxide during photosynthesis. Burning and respiration RELEASE it.'],
+['L7','Which human solution helps remove carbon from the atmosphere?',['Reforestation (planting forests)','Cutting down rainforests','Burning more coal','Building more parking lots'],0,'Reforestation captures carbon as biomass in new trees.'],
+['L7','When an animal breathes out, it releases carbon into the air as…',['Carbon dioxide','Oxygen','Sugar','Water vapor only'],0,'Cellular respiration releases carbon dioxide.'],
+
+['L8','What is biodiversity?',['The variety of organisms on Earth or in a habitat or ecosystem','The number of humans on Earth','One type of plant','The weather in an area'],0,'TCi: the variety of organisms on Earth or in a particular habitat or ecosystem.'],
+['L8','What is extinction?',['When all members of a species die and it no longer exists','When a species moves away','When a population gets smaller for a season','When a species is born'],0,'Once a species is extinct, it cannot be replaced.'],
+['L8','What is a keystone species?',['A species that affects the biodiversity of an entire ecosystem','The biggest animal in an ecosystem','A species that is extinct','Any plant'],0,'Remove a keystone species and the whole ecosystem changes.'],
+['L8','Sea otters eat sea urchins, which eat kelp. If sea otters disappear, what happens to the kelp forest?',['Urchins increase and eat the kelp, so the forest shrinks','The kelp grows faster','Nothing changes','The urchins disappear'],0,'Sea otters are a keystone species. Without them, urchins overgraze the kelp.'],
+['L8','Which is a reason biodiversity is important to humans?',['Many species give us food, medicine and new ideas, and some haven’t even been discovered yet','It isn’t important to humans','It only matters to scientists','It makes the weather hotter'],0,'Humans benefit from biodiversity. New species could help us, like the “super bandage” inspired by two species.'],
+['L8','Tundra ecosystems have LOW biodiversity, so a small change can have a big impact.',TF,0,'True. With fewer species, each one matters more.',1],
+
+['L9','What is an ecosystem service?',['A natural process humans rely on that healthy ecosystems provide','A park ranger','A store that sells plants','Something only zoos do'],0,'TCi: a natural process humans rely on that healthy ecosystems provide, like water purification.'],
+['L9','What is a natural resource?',['A material or source of energy provided by nature that humans use','Something made in a factory','Only money','Plastic'],0,'Examples: water, wood, fish, soil, oil.'],
+['L9','What does “per capita” mean?',['Per person','Per country','Per year','Per animal'],0,'Per capita = a measure of something per person.'],
+['L9','Which is an example of an ecosystem service?',['Wetlands soaking up storm water to prevent flooding','A factory making shoes','A mall','A highway'],0,'Coastal ecosystems absorb water during storms. Others: clean water, pollination, vultures cleaning up dead animals.'],
+['L9','Coastal wetlands are destroyed to build houses. What will most likely happen during the next big storm?',['More flooding, because the wetlands are no longer absorbing the water','Less flooding','Nothing','The storm stops'],0,'Lose the ecosystem, lose its flood-control service.'],
+['L9','Which is a good way to protect ecosystems and natural resources?',['Reduce plastic use and recycle','Overfish so fish are cheaper','Release pet fish into lakes','Cut down forests for fun'],0,'Other ways: sustainable fishing, protecting habitats, stopping invasive species, reforestation.'],
+['L9','Harvesting fish faster than they can reproduce is called…',['Over-exploitation','Reforestation','Succession','Mutualism'],0,'Over-exploitation causes populations to decline.'],
+['L9','A species brought to a new place where it causes harm (like Asian carp) is called…',['An invasive species','A keystone species','A producer','A decomposer'],0,'Invasive species: introduced where it doesn’t naturally live and causes harm.'],
+
+['W','Scientific Method: What is a hypothesis? Write one for an experiment about plants and sunlight.','A hypothesis is a testable prediction. Example: “If a plant gets more sunlight, then it will grow taller, because plants use sunlight to make food.”'],
+['W','L1: What types of resources (living and nonliving) do living things need?','Nonliving: water, sunlight, air, soil, space and shelter. Living: food from other organisms (plants or animals) and sometimes other organisms for shelter.'],
+['W','L1: How does competition for resources affect populations?','When a resource is limited, organisms compete for it. Fewer individuals can survive, so the population gets smaller or stops growing. Both competitors are harmed.'],
+['W','L3: What are ways ecosystems can change?','Slowly, like a pond filling in and turning into a forest (succession). Quickly, like fires, volcanoes, floods and hurricanes. Living things cause change too, like beavers building dams or a disease killing a species.'],
+['W','L3: How can an ecosystem recover from a forest fire?','Through ecological succession. Small hardy plants and grasses grow first, then shrubs, then trees. As plants return, animals come back. It can take many years.'],
+['W','L3: Can living things affect other living things? Can they affect nonliving things? Give an example.','Yes to both. Wolves eat moose, so more wolves means fewer moose (living → living). Beavers build dams that turn streams into ponds (living → nonliving).'],
+['W','L4: What is the source of MATTER and the source of ENERGY in photosynthesis?','Matter comes from carbon dioxide and water. Energy comes from sunlight. Equation: carbon dioxide + water + energy → sugar + oxygen.'],
+['W','L5: What is the exchange of gases between producers (tree) and consumers (squirrel)?','The tree takes in carbon dioxide and gives off oxygen (photosynthesis). The squirrel breathes in oxygen and breathes out carbon dioxide (cellular respiration). Each one uses what the other gives off.'],
+['W','L6: What do arrows represent in food chains and food webs? What’s the difference between a direct and an indirect effect?','Arrows show energy and matter moving from the organism being eaten to the one that eats it. Direct effect: one population directly affects another (owls eat mice). Indirect effect: one affects another through a third (more mice eat the grass, so grasshoppers have less food).'],
+['W','L7: What are ways carbon can be removed from the atmosphere?','Plants and other producers (including ocean plants) take in carbon dioxide during photosynthesis and store it as biomass. People can help with reforestation, planting trees to capture carbon.'],
+['W','L8: Why is biodiversity important to humans?','Many species give us food, medicine, clean water and materials. Some undiscovered species might help humans someday. Ecosystems with more biodiversity stay healthier, and healthy ecosystems provide services we rely on.'],
+['W','L9–10: What are examples of ecosystem services? How can people protect them?','Examples: clean drinking water, flood protection from wetlands and dunes, pollination of crops, vultures cleaning up dead animals, food like fish. Protect them by fishing sustainably, using less plastic, stopping invasive species, protecting habitats and replanting forests.'],
+['W','Paragraph: A hotel wants to remove mangroves so guests can see the ocean and boats can reach the docks. Write a letter to convince the site manager the mangroves should stay (claim + evidence + reasoning).','Claim: “The mangroves should stay because they protect the hotel and the coast.” Evidence 1: Coastal wetlands like mangroves absorb storm water and slow waves, reducing flooding. Reasoning: without them the hotel is more likely to be damaged in storms. Evidence 2: Mangroves give shelter and food to fish, crabs and birds. Reasoning: removing them hurts biodiversity and the fish people catch. Evidence 3 (optional): Mangroves provide ecosystem services for free that would be expensive to replace. Close by restating your claim.']
+];
+
+const Q=RAW.map((r,i)=>r[0]==='W'?{id:i,s:'W',q:r[1],ans:r[2],w:1}:{id:i,s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],k:!!r[5]&&!r[6],img:r[6]||''});
+
+const $=id=>document.getElementById(id);
+const keys=Object.keys(S);
+const sel=new Set(keys.filter(k=>k!=='W'));
+let set=[],i=0,right=0,graded=0,missed=[],answered=false,cur=null;
+
+function chips(){
+  const allMC=keys.filter(k=>k!=='W').every(k=>sel.has(k));
+  $('chips').innerHTML=`<button class="chip" data-s="all" aria-pressed="${allMC}">All lessons</button>`+
+    keys.map(k=>`<button class="chip" data-s="${k}" aria-pressed="${sel.has(k)}">${S[k]}</button>`).join('');
+  const n=Q.filter(q=>sel.has(q.s)).length;
+  $('count').textContent=n+' questions selected';
+  $('go').disabled=!n;
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(list){
+  let mc=list.filter(q=>!q.w), wr=list.filter(q=>q.w);
+  if($('shuf').checked)mc=shuffle(mc);
+  set=mc.concat(wr);
+  i=0;right=0;graded=0;missed=[];
+  show('quiz');render();
+}
+function show(id){for(const s of ['start','quiz','done'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function render(){
+  const q=set[i];answered=false;
+  $('sec').textContent=S[q.s];
+  $('num').textContent=(i+1)+' of '+set.length;
+  $('qt').textContent=q.q;$('pic').innerHTML=q.img||'';
+  $('fb').className='fb';$('nx').hidden=true;
+  $('prog').style.width=(i/set.length*100)+'%';
+  if(q.w){
+    cur={q};$('opts').innerHTML='';$('wr').hidden=false;$('ta').value='';$('show').hidden=false;
+    return;
+  }
+  $('wr').hidden=true;
+  const order=q.k?q.o.map((t,n)=>n):shuffle(q.o.map((t,n)=>n));
+  cur={q,order};
+  $('opts').innerHTML=order.map((n,p)=>`<button class="opt" data-p="${p}"><b>${p+1}</b><span></span></button>`).join('');
+  [...$('opts').querySelectorAll('.opt span')].forEach((sp,p)=>sp.textContent=q.o[order[p]]);
+}
+function reveal(){
+  if(answered)return;answered=true;
+  const fb=$('fb');fb.className='fb show info';
+  fb.innerHTML='<strong>Sample answer</strong><span></span>';
+  fb.lastChild.textContent=cur.q.ans;
+  $('show').hidden=true;nextBtn();
+}
+function nextBtn(){$('nx').hidden=false;$('nx').textContent=i+1<set.length?'Next':'See results';$('nx').focus()}
+function pick(p){
+  if(answered||cur.q.w)return;answered=true;
+  const {q,order}=cur, btns=[...$('opts').children], good=order.indexOf(q.a), ok=p===good;
+  btns.forEach(b=>b.disabled=true);
+  btns[good].classList.add('ok');
+  graded++;
+  if(!ok){btns[p].classList.add('bad');missed.push(q)}else right++;
+  const fb=$('fb');fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<strong></strong><span></span>';
+  fb.firstChild.textContent=ok?'Correct!':'Not quite. Answer: '+q.o[q.a];
+  fb.lastChild.textContent=q.e;
+  nextBtn();
+}
+function next(){if(!answered)return;i++;i<set.length?render():finish()}
+function finish(){
+  $('prog').style.width='100%';
+  if(graded){
+    const pct=Math.round(right/graded*100);
+    $('pct').textContent=pct+'%';
+    $('raw').textContent=right+' of '+graded+' correct'+(pct>=90?' · Exam ready.':pct>=75?' · Close. Hit the misses again.':' · Keep studying the misses.');
+  }else{$('pct').textContent='Done';$('raw').textContent='Written practice finished.'}
+  const by={};set.filter(q=>!q.w).forEach(q=>{by[q.s]=by[q.s]||[0,0];by[q.s][1]++;if(!missed.includes(q))by[q.s][0]++});
+  $('secs').innerHTML=keys.filter(k=>by[k]).map(k=>`<div class="sec"><span>${S[k]}</span><span>${by[k][0]}/${by[k][1]}</span><div class="meter"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('');
+  $('mh').hidden=$('retry').hidden=!missed.length;
+  $('miss').innerHTML=missed.map(()=>'<li><div></div><em></em></li>').join('');
+  [...$('miss').children].forEach((li,n)=>{const q=missed[n];li.firstChild.textContent=q.q;li.lastChild.textContent='→ '+q.o[q.a]});
+  show('done');
+}
+
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;
+  if(s==='all'){const mc=keys.filter(k=>k!=='W');const all=mc.every(k=>sel.has(k));mc.forEach(k=>all?sel.delete(k):sel.add(k))}
+  else sel.has(s)?sel.delete(s):sel.add(s);
+  chips();
+});
+$('go').addEventListener('click',()=>begin(Q.filter(q=>sel.has(q.s))));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.p)});
+$('show').addEventListener('click',reveal);
+$('nx').addEventListener('click',next);
+$('retry').addEventListener('click',()=>begin(missed));
+$('again').addEventListener('click',()=>{show('start');$('prog').style.width='0'});
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.tagName==='TEXTAREA')return;
+  const n=parseInt(e.key,10);
+  if(cur&&!cur.q.w&&n>=1&&n<=cur.q.o.length&&!answered)pick(n-1);
+  else if(e.key==='Enter'&&answered){e.preventDefault();next()}
+});
+chips();
+}
+</script>
+</body>
+</html>
