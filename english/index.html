@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Semester Practice</title>
+<meta name="claude:search" content="A sixth-grade English semester exam practice test: setting, character, plot, conflict, theme, point of view, figurative language, vocabulary in context, rhyme scheme, stanzas, stage directions and comparing texts, with questions on five class readings. Students answer multiple-choice questions with instant feedback and practice written responses against sample answers. Clean exam booklet with a deep plum header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging exam booklet for a high-schooler.
+   IDEA: a field-notebook exam booklet that grades itself as you go.
+   PICTURE: the question card itself, large, with tappable answers.
+   COLOUR and TYPE: white page, deep teal band; Spectral titles, Source Sans 3 body.
+   LAYOUT: band header, then one centered column (max 720px). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111816);--ink:light-dark(#18201d,#e8f0ec);--mute:light-dark(#56635d,#a7b6ae);--band:light-dark(#4a2357,#2a1233);--bandInk:#fff;--card:light-dark(#faf6fb,#1d1720);--line:light-dark(#dbe5e0,#2d3a34);--ok:light-dark(#1f7a4a,#5fd39a);--okBg:light-dark(#e6f5ec,#123323);--bad:light-dark(#b3261e,#ff8a80);--badBg:light-dark(#fdeceb,#3a1513);--acc:light-dark(#4a2357,#d9a8ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bandInk);padding:28px 0 26px}
+header h1{font-size:clamp(28px,6vw,42px)}
+header p{margin:8px 0 0;opacity:.85;font-size:16px}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+</style>
+<header><div class="wrap">
+<h1>English Semester Practice</h1>
+<p>English 6 · Literary elements, figurative language, poetry, drama + the 5 readings</p>
+<div class="bar"><i id="prog"></i></div>
+</div></header>
+
+<style>
+main{padding:28px 0 60px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0 22px;font-size:16px}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.big{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--bg);font-weight:700;font-size:18px}
+.big:disabled{opacity:.4}
+.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:14px;font-weight:600}
+.q{font-size:clamp(20px,3.4vw,25px);margin:12px 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--line)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}
+.opt.ok b{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badBg)}
+.opt.bad b{background:var(--bad);color:var(--bg)}
+textarea{width:100%;min-height:130px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;resize:vertical}
+.reveal{margin-top:12px}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okBg)}.fb.bad{background:var(--badBg)}.fb.info{background:var(--line)}
+.fb strong{display:block;margin-bottom:2px}
+.next{margin-top:18px}
+.score{font-family:Spectral,Georgia,serif;font-size:clamp(56px,14vw,88px);line-height:1;color:var(--acc)}
+.secs{display:grid;gap:8px;margin:20px 0}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:15px}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.sec span:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.miss{list-style:none;padding:0;margin:12px 0 24px;display:grid;gap:10px}
+.miss li{border-left:4px solid var(--bad);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px}
+.miss em{font-style:normal;color:var(--ok);font-weight:600}
+.btns{display:grid;gap:10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+
+<section id="start">
+<h2 style="font-size:28px">Pick what to practice</h2>
+<div class="chips" id="chips"></div>
+<label class="row"><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+<button class="big" id="go">Start</button>
+<p class="note" id="count"></p>
+<p class="note">“Written answers” has short-response practice: theme with evidence, character change, setting, stage directions, figurative language and comparing texts. Type your answer first, then compare it to a sample. Those aren’t scored.</p>
+</section>
+
+<section id="quiz" hidden>
+<div class="card">
+<div class="meta"><span id="sec"></span><span id="num"></span></div>
+<h3 class="q" id="qt"></h3><div id="pic"></div>
+<div class="opts" id="opts"></div>
+<div id="wr" hidden><textarea id="ta" placeholder="Type your answer here first…"></textarea><button class="big ghost reveal" id="show">Show sample answer</button></div>
+<div class="fb" id="fb"></div>
+<button class="big next" id="nx" hidden>Next</button>
+</div>
+<p class="note">Tip: keys 1–4 pick an answer, Enter goes next.</p>
+</section>
+
+<section id="done" hidden>
+<div class="card">
+<div class="score" id="pct"></div>
+<p id="raw" style="margin:6px 0 0;font-weight:600"></p>
+<div class="secs" id="secs"></div>
+</div>
+<h2 style="font-size:24px;margin:28px 0 4px" id="mh">Review what you missed</h2>
+<ul class="miss" id="miss"></ul>
+<div class="btns">
+<button class="big" id="retry">Retry the ones I missed</button>
+<button class="big ghost" id="again">Back to start</button>
+</div>
+</section>
+</main>
+
+<script>
+{
+const P=t=>'<blockquote style="margin:0 0 16px;padding:12px 14px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 10px 10px 0;font:italic 16px/1.6 Spectral,Georgia,serif">'+t.split('|').join('<br>')+'</blockquote>';
+const SAND1=P('Across the lonely beach we flit,|One little sandpiper and I;|And fast I gather, bit by bit,|The scattered drift-wood, bleached and dry.');
+const HILL=P('The sun sets low beyond the hill,|The birds grow quiet, the air grows still,|A single star begins to glow,|And lights the path of those below.');
+const OLD1=P('When an old man gets to thinking of the years he’s traveled through,|He hears again the laughter of the little ones he knew.|He isn’t counting money, and he isn’t planning schemes;|He’s at home with friendly people in the shadow of his dreams.');
+const TF=['True','False'];
+const POV=['First person','Third-person limited','Third-person omniscient'];
+const FIG=['Simile','Metaphor','Personification'];
+const S={E:'Story Elements',F:'Figurative Language',V:'Vocabulary in Context',P:'Poetry & Drama',R1:'Another Day in Paradise',R2:'Stuck (play)',R3:'The Sandpiper',R4:'Kindred Spirits',R5:'When an Old Man Gets to Thinking',C:'Comparing Texts',W:'Written answers'};
+const RAW=[
+['E','What is the SETTING of a story?',['Where and when the story takes place','The main character','The lesson of the story','The problem in the story'],0,'Setting = time and place. It can shape what happens (the plot).'],
+['E','What is the THEME of a story?',['The central message or lesson','The list of characters','Where the story happens','The title'],0,'Theme = central message or lesson. Support it with evidence from the text.'],
+['E','A good SUMMARY includes…',['Only the most important events, in order','Every single detail','Your opinion of the story','Only the ending'],0,'A summary = most important events in chronological order.'],
+['E','“Chronological order” means…',['The order in which events happened (time order)','From most to least important','Alphabetical order','Random order'],0,'Chronological = time order: first, next, then, finally.'],
+['E','The CONFLICT of a story is…',['The main problem the character faces','How the problem gets solved','The setting','The title'],0,'Conflict = the problem. Resolution = how it gets solved.'],
+['E','The RESOLUTION of a story is…',['How the conflict is solved at the end','The problem','The beginning','The main character'],0,'Resolution = how things work out.'],
+['E','A boy is terrified to give a speech, but practices until he feels brave. What type of conflict is this?',['Man vs. self','Man vs. nature','Man vs. another character','Man vs. technology'],0,'The struggle is inside him (his fear) = man vs. self.'],
+['E','Sailors fight a hurricane to get their boat back to shore. What type of conflict?',['Man vs. nature','Man vs. self','Man vs. another character','Man vs. society'],0,'Fighting the weather = man vs. nature.'],
+['E','Two friends argue over who gets to be team captain. What type of conflict?',['Man vs. another character','Man vs. nature','Man vs. self','No conflict'],0,'Two characters against each other.'],
+['E','“I couldn’t believe I forgot my homework again,” I groaned. What point of view is this?',POV,0,'“I” telling the story = first person.',1],
+['E','The narrator tells what ONE character thinks and feels, using “he” or “she.” What point of view?',POV,1,'Third-person limited: inside one character’s head only.',1],
+['E','The narrator tells what EVERY character is thinking. What point of view?',POV,2,'Omniscient = all-knowing.',1],
+['E','“Jake wondered if his sister was mad, but he couldn’t tell from her face.” What can’t the reader know here?',['What Jake’s sister is thinking or feeling','What Jake is thinking','Where Jake is','Anything at all'],0,'Third-person limited stays in Jake’s head, so his sister’s feelings are hidden.'],
+['E','Which is the best way to learn about a character?',['Look at their actions, dialogue and thoughts','Only look at their name','Only read the title','Count how many times they appear'],0,'Characters are revealed through what they do, say and think.'],
+['E','A character shares her lunch with a new student who forgot his. What trait can you infer?',['Kind / generous','Selfish','Lazy','Shy'],0,'Infer traits from actions: sharing shows kindness.'],
+['E','When tracking how a character changes, which two questions should you ask?',['What caused the change? What does it reveal about the character?','What color is their hair? How old are they?','What is the title? Who wrote it?','Where is the setting? What time is it?'],0,'Straight from your guide: what caused the change, and what it reveals.'],
+
+['F','“The wind whispered through the trees.” What kind of figurative language is this?',FIG,2,'Wind can’t whisper; giving it a human action = personification. It creates a quiet, mysterious mood.',1],
+['F','“Her voice was as sweet as honey.” What kind of figurative language is this?',FIG,0,'Uses “as” to compare = simile.',1],
+['F','“The hallway was an oven during the heat wave.” What kind of figurative language is this?',FIG,1,'Says the hallway IS an oven, with no “like” or “as” = metaphor.',1],
+['F','What’s the difference between a simile and a metaphor?',['A simile uses “like” or “as”; a metaphor says one thing IS another','A metaphor uses “like” or “as”','They are the same','A simile gives objects human traits'],0,'Simile: like/as. Metaphor: is/was (direct).'],
+['F','Which sentence contains a metaphor?',['“My little brother is a tornado when he plays.”','“He ran like the wind.”','“The leaves danced in the breeze.”','“She is as tall as a tree.”'],0,'A tornado, directly, with no like/as = metaphor. “Leaves danced” is personification.'],
+['F','Which sentence contains personification?',['“The old car coughed and groaned up the hill.”','“The car was as red as a cherry.”','“The car was a rocket.”','“The car was parked outside.”'],0,'Cars can’t cough or groan; those are human actions.'],
+['F','Personification means…',['Giving human qualities to something that isn’t human','Comparing with “like” or “as”','Exaggerating a lot','A word that sounds like a noise'],0,'Human traits for non-human things.'],
+
+['V','“After running the marathon, she walked wearily to her car, her legs aching.” What does wearily mean?',['In a tired, worn-out way','Happily','Quickly','Carefully'],0,'Context clues: marathon + aching legs = tired.'],
+['V','“The coach gave the team a smart plan for the game.” A dictionary lists: 1) a drawing, 2) a method for doing something, 3) a map of a building. Which fits?',['Definition 2','Definition 1','Definition 3','None'],0,'A game plan is a method to win.'],
+['V','“The room was so cluttered that she couldn’t find her shoes under all the mess.” Cluttered means…',['Messy, full of things','Clean','Dark','Empty'],0,'The clue is “all the mess.”'],
+['V','What are context clues?',['Words around an unfamiliar word that help you figure out its meaning','The dictionary definition','The title of a story','Pictures only'],0,'Use the surrounding sentence to figure out the meaning.'],
+
+['P','What is a stanza?',['A group of lines in a poem, like a paragraph in prose','One line of a poem','The title of a poem','A rhyming word'],0,'Stanza = grouped lines, like a paragraph.'],
+['P','How do you find a rhyme scheme?',['Label the end rhymes with letters (A, B, C…)','Count the words in each line','Count the stanzas','Look at the title'],0,'Lines that rhyme get the same letter.'],
+['P','What is the rhyme scheme of this stanza?',['AABB','ABAB','ABBA','ABCA'],0,'hill/still = A A, glow/below = B B.',1,HILL],
+['P','What are stage directions in a play?',['Notes (often in brackets/italics) describing setting, actions and characters’ emotions','The lines characters say','The title','The audience’s reactions'],0,'Stage directions describe setting, actions and emotions.'],
+['P','Stage directions: [She slams the door and crosses her arms, refusing to look at him.] What do they show that dialogue alone can’t?',['Her physical actions and emotions (she’s angry)','What she is saying','The time of day','The title of the play'],0,'Actions and feelings, not words.'],
+['P','In a play, characters reveal themselves mainly through…',['Dialogue (what they say)','Chapter titles','A narrator’s description','Footnotes'],0,'Drama has no narrator. Characters show who they are through dialogue (plus stage directions).'],
+
+['R1','“Another Day in Paradise”: What is the setting?',['Samuel’s family apartment, after school','A soccer field','A school classroom','A shopping mall'],0,'Their apartment (6L) with the slamming door, after school.'],
+['R1','What is Samuel’s main conflict?',['He has to watch his sisters after school, so he misses activities like soccer','He is stuck in an elevator','He has to share a room','He lost his homework'],0,'Responsibility for his sisters vs. wanting to be a kid and play soccer.'],
+['R1','When Samuel calls it “another day in paradise,” he means…',['The opposite: his day is stressful, not perfect','His day is perfect','He is on vacation','He lives near a beach'],0,'He’s being sarcastic. His day is full of problems.'],
+['R1','Samuel kisses baby Lucy and feeds her a bottle. What trait does this show?',['Caring / responsible','Lazy','Selfish','Mean'],0,'His actions show he cares for his sisters.'],
+['R1','Samuel tells Uncle Al “We’ve got it under control,” even though he longs for help. This shows he is…',['Proud and doesn’t want to seem like he needs help','Lying to be mean','Angry at his uncle','Not tired at all'],0,'His words and his thoughts don’t match. He wants help but won’t ask.'],
+['R1','How is the conflict resolved?',['Uncle Al offers to watch the girls three days a week so Samuel can do activities like soccer','Samuel quits school','Mom stays home every day','Benjamin babysits'],0,'Uncle Al’s proposal solves the problem.'],
+['R1','“Uncle Al whizzing from niece to nephew like a bee buzzing from flower to flower.” This is a…',FIG,0,'Uses “like” = simile. It shows Uncle Al is busy and energetic.',1],
+['R1','What point of view is the story told in?',POV,1,'Narrator says “he” and shares Samuel’s thoughts only = third-person limited.',1],
+['R1','Samuel answered “ruefully.” From context, ruefully most likely means…',['With a little sadness or regret','Excitedly','Angrily','Loudly'],0,'He’s describing his hard day, so he sounds a bit sad.'],
+['R1','Which is the best theme?',['Family members can help each other, and kids need time to be kids','Never answer the phone','Babies are always loud','Soccer is the best sport'],0,'Uncle Al: “you deserve to be a kid, too!” Family supporting each other.'],
+
+['R2','“Stuck” is a play. What is the setting?',['An elevator at the Pyramid Mall on a Saturday','A school bus','A basketball court','Their house'],0,'The opening stage directions set it in a mall elevator.'],
+['R2','How does the setting create the conflict?',['The boys are trapped in a stuck elevator and can’t get out','The mall is closed','It is raining outside','The store is out of shoes'],0,'The setting IS the problem. Being trapped in a small space causes fear and arguing.'],
+['R2','What caused the elevator to stop?',['Scoot pressed the button for floor 2 while it was moving','Jimmy pressed HELP','The power went out in the mall','A storm'],0,'Scoot pushed floor 2; the elevator stopped abruptly.'],
+['R2','Stage direction: JIMMY: [Trying to hide his fear.] What does this tell the audience?',['Jimmy is scared but acting calm for his little brother','Jimmy is not scared at all','Jimmy is angry','Jimmy is asleep'],0,'Stage directions reveal emotions the dialogue hides.'],
+['R2','What trait does Jimmy show when he says “let’s think about this logically” and suggests a game?',['Calm and protective of his brother','Lazy','Rude','Confused'],0,'He calms Scoot down and keeps him busy.'],
+['R2','How does Scoot change during the play?',['He goes from scared and upset to excited about having a cool story','He goes from happy to angry','He doesn’t change','He falls asleep'],0,'At first [Alarmed], blaming Jimmy. Later [Becoming increasingly animated] about the story.'],
+['R2','“The elevator stops abruptly.” Abruptly most likely means…',['Suddenly','Slowly','Quietly','Gently'],0,'The boys get knocked off balance, so it stopped suddenly.'],
+['R2','How is the conflict resolved?',['The elevator starts moving again on its own and they get out','Firefighters break the door','They climb out the top','Dad comes to get them'],0,'The elevator crunches back into motion.'],
+
+['R3','“The Sandpiper”: Who is the speaker with on the beach?',['A little sandpiper (a small bird)','Her brother','A sailor','A dog'],0,'“One little sandpiper and I.”',1,SAND1],
+['R3','What point of view is “The Sandpiper”?',POV,0,'The speaker uses “I.” First person.',1],
+['R3','What is the rhyme scheme of this stanza (flit / I / bit / dry)?',['ABAB','AABB','ABBA','ABCA'],0,'flit (A) / I (B) / bit (A) / dry (B) = ABAB.',1,SAND1],
+['R3','“The wild waves reach their hands for it.” This is…',FIG,2,'Waves don’t have hands. Personification.',1],
+['R3','“Like silent ghosts in misty shrouds / Stand out the white lighthouses high.” This is…',FIG,0,'“Like” = simile. Lighthouses are compared to ghosts.',1],
+['R3','The setting is a beach during…',['A storm coming in','A sunny, calm afternoon','A snowy winter night','A busy summer festival'],0,'Wild waves, raving wind, black clouds, a tempest. The storm sets the mood.'],
+['R3','Which is the best theme of “The Sandpiper”?',['Even in a storm, the speaker and the bird are friends who are both cared for as “God’s children”','Birds are dangerous','Never go to the beach','Driftwood is valuable'],0,'Last stanza: she doesn’t fear for the bird because they’re both God’s children.'],
+['R3','How many stanzas does “The Sandpiper” have?',['4','8','2','1'],0,'4 stanzas of 8 lines each.'],
+
+['R4','“Kindred Spirits”: What is Sierra’s conflict at the beginning?',['She has to give up her room and share with her little sister because Great Aunt Josephine is moving in','She lost her kitten','She is stuck in an elevator','She has to babysit after school'],0,'Losing her room and her privacy.'],
+['R4','When Aunt Josephine thanks her, Sierra “mumbled” that it’s no problem. What does this reveal?',['She’s still a little upset but being polite','She is very happy','She is angry and yelling','She didn’t hear her aunt'],0,'“Mumbled” shows she doesn’t fully mean it.'],
+['R4','How does Sierra change?',['From upset about sharing a room to enjoying her sister and bonding with her aunt','From happy to angry','She doesn’t change','From loving animals to hating them'],0,'She grows to enjoy Kayla’s company and names the kitten Josie after her aunt.'],
+['R4','What caused Sierra’s change?',['Taking care of the kittens with Aunt Josephine and spending time with Kayla','Getting her room back','Moving to a new house','Her mom yelling at her'],0,'Shared experiences changed how she felt.'],
+['R4','Why does Sierra name her kitten “Josie”?',['To honor Aunt Josephine, showing they’ve become close','It was the kitten’s mother’s name','Kayla chose it','It was on the box'],0,'Naming it after her aunt shows her new love for her.'],
+['R4','“Kindred spirits” means people who…',['Share similar feelings or interests','Are ghosts','Live far apart','Never agree'],0,'Sierra and her aunt both love animals.'],
+['R4','“Sierra stared at the mountains of clothes.” This is…',['An exaggeration / metaphor: there’s a LOT of clothes, not real mountains','A simile','Personification','A stage direction'],0,'No “like/as”; clothes aren’t real mountains. It shows how much stuff she has.'],
+['R4','Which is the best theme?',['Families love and support each other, even when it means sacrifice','Never share a room','Kittens are hard work','Aunts are strict'],0,'Mom says it directly: families love and support each other.'],
+['R4','What point of view is this story?',POV,1,'“She” + only Sierra’s thoughts = third-person limited.',1],
+
+['R5','“When an Old Man Gets to Thinking”: What is the old man thinking about?',['Happy memories of people he loved','Counting his money','Planning a trip','His job'],0,'“He isn’t counting money… He’s at home with friendly people in the shadow of his dreams.”',1,OLD1],
+['R5','“His sun is in the west” is a metaphor for…',['Being old, near the end of life','Living in California','Watching a sunset','Waking up early'],0,'The sun sets in the west, like the end of a day or a life.'],
+['R5','“The memory is the treasure-house of man.” This is a…',FIG,1,'Memory IS a treasure-house = metaphor. Memories are valuable like treasure.',1],
+['R5','What is the rhyme scheme of the first stanza (through / knew / schemes / dreams)?',['AABB','ABAB','ABBA','ABCB'],0,'through/knew = AA, schemes/dreams = BB.',1,OLD1],
+['R5','Which is the best theme?',['Memories of loved ones are worth more than money or fame','Money is the most important thing','Old people are sad','Never stop working'],0,'“Gold and fleeting fame may vanish, but life’s riches never can.”'],
+['R5','How many stanzas does the poem have, and how many lines in each?',['5 stanzas of 4 lines','4 stanzas of 8 lines','1 stanza of 20 lines','2 stanzas of 10 lines'],0,'Five stanzas, four lines each.'],
+
+['C','How are Samuel (“Another Day in Paradise”) and Sierra (“Kindred Spirits”) alike?',['Both give something up for family and end up happier thanks to a relative','Both get stuck in an elevator','Both are only children','Both hate animals'],0,'Samuel gives up activities; Sierra gives up her room. Uncle Al and Aunt Josephine change things.'],
+['C','Which theme do “Another Day in Paradise” and “Kindred Spirits” share?',['Families support each other','Elevators are dangerous','Storms are scary','Money is important'],0,'Both stories show family members helping each other.'],
+['C','How are Jimmy (“Stuck”) and Samuel (“Another Day in Paradise”) alike?',['Both are older brothers who take care of a younger sibling','Both play basketball','Both are afraid of elevators','Both live at the mall'],0,'Responsible older brothers.'],
+['C','How are “The Sandpiper” and “When an Old Man Gets to Thinking” different in mood?',['The Sandpiper is stormy and wild; Old Man is calm and peaceful','Both are angry','Both are funny','Old Man is stormy; Sandpiper is calm'],0,'Wild storm vs. gentle memories.'],
+['C','When comparing two texts, what must you include?',['Textual evidence from both texts','Only your opinion','Only the titles','A drawing'],0,'Support your comparison with evidence.'],
+
+['W','Theme: What is the theme of “Kindred Spirits”? Support it with two pieces of evidence.','Theme: Families love and support each other, even when it means giving something up. Evidence 1: Mom tells Sierra that families love and support each other, and Aunt Josephine was always there for her. Evidence 2: At the end, Sierra enjoys sharing with Kayla and names her kitten Josie after her aunt, which shows she now loves and supports her aunt too.'],
+['W','Character change: How does Samuel change in “Another Day in Paradise”? What caused it?','At first Samuel is stressed and sad because he has to watch his sisters and misses soccer. He even tells Uncle Al he has it “under control” because he’s too proud to ask for help. Uncle Al overhears him, helps out, and offers to watch the girls three days a week. At the end Samuel is so happy he hugs his uncle, and things are “finally looking up.”'],
+['W','Setting & plot: How does the setting of “Stuck” influence the plot?','The play is set in a small mall elevator. When it gets stuck between floors, that becomes the whole conflict. The boys are trapped, the HELP call cuts out, and Scoot gets scared and blames Jimmy. If the setting were the stairs, there would be no story. The setting causes the problem and the emotions.'],
+['W','Drama: Pick a stage direction from “Stuck” and explain what it tells the audience that the dialogue doesn’t.','[Trying to hide his fear.] Jimmy SAYS “it’s okay,” but the stage direction shows he is actually scared and pretending to be calm for his little brother. That shows he is a protective older brother.'],
+['W','Figurative language: Find one example of figurative language in “The Sandpiper.” Name the type and explain the effect.','“The wild waves reach their hands for it” is personification. Waves don’t have hands, but describing them that way makes the storm feel alive and dangerous, like it’s trying to grab the driftwood.'],
+['W','Comparing texts: Compare Samuel and Sierra. How are they alike and different? Use evidence from both texts.','Alike: both give something up for their family. Samuel gives up soccer and time with friends; Sierra gives up her room. Both are unhappy at first, and a relative (Uncle Al, Aunt Josephine) helps change things, so both end happy. Different: Samuel’s problem is solved when someone helps him, while Sierra changes her own attitude by caring for the kittens and getting to know her aunt and sister.'],
+['W','Poetry: What is the theme of “When an Old Man Gets to Thinking”? Use a line as evidence.','Theme: memories of people you love are worth more than money. Evidence: “Gold and fleeting fame may vanish, but life’s riches never can.” The old man isn’t thinking about money; he remembers laughter, friends and his sweetheart.']
+];
+
+const Q=RAW.map((r,i)=>r[0]==='W'?{id:i,s:'W',q:r[1],ans:r[2],w:1}:{id:i,s:r[0],q:r[1],o:r[2],a:r[3],e:r[4],k:!!r[5]&&!r[6],img:r[6]||''});
+
+const $=id=>document.getElementById(id);
+const keys=Object.keys(S);
+const sel=new Set(keys.filter(k=>k!=='W'));
+let set=[],i=0,right=0,graded=0,missed=[],answered=false,cur=null;
+
+function chips(){
+  const allMC=keys.filter(k=>k!=='W').every(k=>sel.has(k));
+  $('chips').innerHTML=`<button class="chip" data-s="all" aria-pressed="${allMC}">All topics</button>`+
+    keys.map(k=>`<button class="chip" data-s="${k}" aria-pressed="${sel.has(k)}">${S[k]}</button>`).join('');
+  const n=Q.filter(q=>sel.has(q.s)).length;
+  $('count').textContent=n+' questions selected';
+  $('go').disabled=!n;
+}
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function begin(list){
+  let mc=list.filter(q=>!q.w), wr=list.filter(q=>q.w);
+  if($('shuf').checked)mc=shuffle(mc);
+  set=mc.concat(wr);
+  i=0;right=0;graded=0;missed=[];
+  show('quiz');render();
+}
+function show(id){for(const s of ['start','quiz','done'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function render(){
+  const q=set[i];answered=false;
+  $('sec').textContent=S[q.s];
+  $('num').textContent=(i+1)+' of '+set.length;
+  $('qt').textContent=q.q;$('pic').innerHTML=q.img||'';
+  $('fb').className='fb';$('nx').hidden=true;
+  $('prog').style.width=(i/set.length*100)+'%';
+  if(q.w){
+    cur={q};$('opts').innerHTML='';$('wr').hidden=false;$('ta').value='';$('show').hidden=false;
+    return;
+  }
+  $('wr').hidden=true;
+  const order=q.k?q.o.map((t,n)=>n):shuffle(q.o.map((t,n)=>n));
+  cur={q,order};
+  $('opts').innerHTML=order.map((n,p)=>`<button class="opt" data-p="${p}"><b>${p+1}</b><span></span></button>`).join('');
+  [...$('opts').querySelectorAll('.opt span')].forEach((sp,p)=>sp.textContent=q.o[order[p]]);
+}
+function reveal(){
+  if(answered)return;answered=true;
+  const fb=$('fb');fb.className='fb show info';
+  fb.innerHTML='<strong>Sample answer</strong><span></span>';
+  fb.lastChild.textContent=cur.q.ans;
+  $('show').hidden=true;nextBtn();
+}
+function nextBtn(){$('nx').hidden=false;$('nx').textContent=i+1<set.length?'Next':'See results';$('nx').focus()}
+function pick(p){
+  if(answered||cur.q.w)return;answered=true;
+  const {q,order}=cur, btns=[...$('opts').children], good=order.indexOf(q.a), ok=p===good;
+  btns.forEach(b=>b.disabled=true);
+  btns[good].classList.add('ok');
+  graded++;
+  if(!ok){btns[p].classList.add('bad');missed.push(q)}else right++;
+  const fb=$('fb');fb.className='fb show '+(ok?'ok':'bad');
+  fb.innerHTML='<strong></strong><span></span>';
+  fb.firstChild.textContent=ok?'Correct!':'Not quite. Answer: '+q.o[q.a];
+  fb.lastChild.textContent=q.e;
+  nextBtn();
+}
+function next(){if(!answered)return;i++;i<set.length?render():finish()}
+function finish(){
+  $('prog').style.width='100%';
+  if(graded){
+    const pct=Math.round(right/graded*100);
+    $('pct').textContent=pct+'%';
+    $('raw').textContent=right+' of '+graded+' correct'+(pct>=90?' · Exam ready.':pct>=75?' · Close. Hit the misses again.':' · Keep studying the misses.');
+  }else{$('pct').textContent='Done';$('raw').textContent='Written practice finished.'}
+  const by={};set.filter(q=>!q.w).forEach(q=>{by[q.s]=by[q.s]||[0,0];by[q.s][1]++;if(!missed.includes(q))by[q.s][0]++});
+  $('secs').innerHTML=keys.filter(k=>by[k]).map(k=>`<div class="sec"><span>${S[k]}</span><span>${by[k][0]}/${by[k][1]}</span><div class="meter"><i style="width:${by[k][0]/by[k][1]*100}%"></i></div></div>`).join('');
+  $('mh').hidden=$('retry').hidden=!missed.length;
+  $('miss').innerHTML=missed.map(()=>'<li><div></div><em></em></li>').join('');
+  [...$('miss').children].forEach((li,n)=>{const q=missed[n];li.firstChild.textContent=q.q;li.lastChild.textContent='→ '+q.o[q.a]});
+  show('done');
+}
+
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const s=b.dataset.s;
+  if(s==='all'){const mc=keys.filter(k=>k!=='W');const all=mc.every(k=>sel.has(k));mc.forEach(k=>all?sel.delete(k):sel.add(k))}
+  else sel.has(s)?sel.delete(s):sel.add(s);
+  chips();
+});
+$('go').addEventListener('click',()=>begin(Q.filter(q=>sel.has(q.s))));
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.p)});
+$('show').addEventListener('click',reveal);
+$('nx').addEventListener('click',next);
+$('retry').addEventListener('click',()=>begin(missed));
+$('again').addEventListener('click',()=>{show('start');$('prog').style.width='0'});
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.target.tagName==='TEXTAREA')return;
+  const n=parseInt(e.key,10);
+  if(cur&&!cur.q.w&&n>=1&&n<=cur.q.o.length&&!answered)pick(n-1);
+  else if(e.key==='Enter'&&answered){e.preventDefault();next()}
+});
+chips();
+}
+</script>
+</body>
+</html>
