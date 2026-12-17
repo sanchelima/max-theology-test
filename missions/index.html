@@ -63,6 +63,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <div><strong id="earned">0 min</strong><span class="small" id="earnedTxt">Xbox earned today · 4 missions = 2 hours</span></div></div>
 <div class="dots" id="dots"></div>
 </section>
+<div class="card" id="warn" hidden style="border-color:var(--amber);color:var(--amber);font-weight:700">Progress can’t save in this browser (private mode?). Open the Home Screen icon or regular Safari.</div>
 <div class="tiles" id="tiles"></div>
 <p class="small" style="text-align:center;margin:18px 0 40px">Each mission: learn 3 quick cards, then 15 questions. Get 12 right (80%) to pass and unlock 30 min.</p>
 </main>
@@ -100,7 +101,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 @keyframes pop{0%{transform:scale(.97);opacity:.6}100%{transform:scale(1);opacity:1}}
 </style>
 <main class="wrap" id="play" hidden>
-<div class="hud"><button class="pill" id="quit" aria-label="Back">✕</button><div class="track"><i id="bar"></i></div><div class="pill"><span id="cnt"></span></div></div>
+<div class="hud"><button class="pill" id="quit" aria-label="Save and go back to missions">‹ Missions</button><div class="track"><i id="bar"></i></div><div class="pill"><span id="cnt"></span></div></div>
 <section class="card" id="pcard">
 <span class="tag" id="tag"></span>
 <div id="learn" hidden>
@@ -109,6 +110,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <div class="lx" id="lx"></div>
 <div class="ex"><b>EXAMPLE</b><span id="lex"></span></div>
 <button class="big" id="gotit">GOT IT → QUICK CHECK</button>
+<button class="big ghost" id="prevCard" style="margin-top:12px" hidden>‹ Previous card</button>
 </div>
 <div id="ask" hidden>
 <h2 class="qt" id="qt"></h2>
@@ -117,6 +119,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <div class="opts" id="opts"></div>
 <div id="fb" hidden></div>
 <button class="big next" id="nx" hidden>NEXT</button>
+<button class="big ghost" id="backBtn" style="margin-top:12px" hidden></button>
 </div>
 </section>
 <p class="small" style="text-align:center;margin:16px 0 40px" id="hint"></p>
@@ -168,7 +171,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <li>Then 15 practice questions. He must get <b>12+ right on the first try (80%)</b> to pass. Below 80% he re-reads the lesson and gets a new set. The next lesson only unlocks after a pass.</li>
 <li>Each pass = <b>30 min Xbox</b> (all 4 = 2 hours). All 4 passed for 5 days in a row = <b>+30 min weekend bonus</b>.</li>
 <li>Reading: short passages for main idea, inference, author’s purpose, fact vs. opinion, summarizing and critical thinking (spotting scams and weak claims). Life Lessons: respect, honesty, time management, handling big feelings, peer pressure, online safety, emergencies, healthy habits. Science, English and Finance: what he failed first, then next-semester previews.</li>
-<li>Progress saves on his iPad. Use the same iPad and Safari every day.</li>
+<li>Progress saves after every card and every answer, on his iPad. If he leaves, the mission says “Continue” and picks up where he stopped. Always open it from the same Home Screen icon (not a private tab or a link inside a messaging app).</li>
 </ul>
 </section>
 </main>
@@ -186,7 +189,9 @@ const today=()=>dstr(new Date());
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
 let st={prog:{R:0,S:0,E:0,F:0,L:0},days:{},streak:0,last:'',tries:{}};
 try{const r=localStorage.getItem('maxMissions3');if(r){const o=JSON.parse(r);st=Object.assign(st,o);st.prog=Object.assign({R:0,S:0,E:0,F:0,L:0},o.prog||{})}}catch(e){}
-const save=()=>{try{localStorage.setItem('maxMissions3',JSON.stringify(st))}catch(e){}};
+let canSave=true;const save=()=>{try{localStorage.setItem('maxMissions3',JSON.stringify(st))}catch(e){canSave=false}};
+try{localStorage.setItem('mm_t','1');localStorage.removeItem('mm_t')}catch(e){canSave=false}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 const dayNum=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const orderFor=s=>['R','S','E',dayNum(s)%2?'F':'L'];
 let ORDER=orderFor(dstr(new Date()));
@@ -212,9 +217,11 @@ function home(){
   $('earnedTxt').textContent=passed===4?'All 4 done. Awesome! Come back tomorrow.':'Xbox earned today · '+passed+' of 4 missions passed';
   const s=prevStreak(), n=s>0&&s%5===0?5:s%5;
   $('dots').innerHTML=[1,2,3,4,5].map(i=>`<span class="dot${i<=n?' on':''}">${i}</span>`).join('')+'<span>5 full days in a row = +30 min weekend bonus</span>';
-  $('tiles').innerHTML=ORDER.map(u=>{const l=curLesson(u), r=d[u], cls=r&&r.pass?'pass':(r?'retry':''), stx=r&&r.pass?'Passed ✓':(r?'Try again':'Start');
+  $('warn').hidden=canSave;
+  const cont=u=>st.cur&&st.cur.u===u&&st.cur.title===curLesson(u).title&&!(d[u]&&d[u].pass)?st.cur:null;
+  $('tiles').innerHTML=ORDER.map(u=>{const l=curLesson(u), r=d[u], c=cont(u), cls=r&&r.pass?'pass':(c?'retry':(r?'retry':'')), stx=r&&r.pass?'Passed ✓':(c?'Continue':(r?'Try again':'Start'));
     return `<button class="tile ${cls}" data-u="${u}"><span class="ic" style="background:${SUBJ[u][1]}">${SUBJ[u][0][0]}</span><span><h3>${SUBJ[u][0]}</h3><p></p></span><span class="st">${stx}</span></button>`}).join('');
-  [...$('tiles').children].forEach(b=>{const u=b.dataset.u,l=r0(u),r=d[u];b.querySelector('p').textContent=(r&&r.pass?'Done: ':(round(u)>1?'Round '+round(u)+': ':''))+(r&&r.pass?r.title:l.title)+(r&&!r.pass?' · last try '+r.score+'/15':'')});
+  [...$('tiles').children].forEach(b=>{const u=b.dataset.u,l=r0(u),r=d[u];b.querySelector('p').textContent=(r&&r.pass?'Done: ':(round(u)>1?'Round '+round(u)+': ':''))+(r&&r.pass?r.title:l.title)+(cont(u)?(cont(u).phase==='practice'?' · on Q '+Math.min(cont(u).done+1,PRACTICE)+'/15 (✓'+cont(u).right+')':' · on card '+(cont(u).ci+1)+'/3'):(r&&!r.pass?' · last try '+r.score+'/15':''))});
   show('home');
 }
 const r0=u=>curLesson(u);
@@ -224,9 +231,15 @@ let S=null;
 function startSession(u){
   const t=today(), d=st.days[t]||{};
   if(d[u]&&d[u].pass){showCode(u);return}
-  const l=curLesson(u);
-  S={u,l,phase:'learn',ci:0,review:!!(d[u]&&!d[u].pass),qs:[],qi:0,right:0,answered:false};
-  if(S.review){/* re-read cards quickly, no checks */}
+  const l=curLesson(u), c=st.cur;
+  if(c&&c.u===u&&c.title===l.title){
+    S={u,l,phase:c.phase,ci:c.ci||0,review:!!c.review,qs:c.qs||[],qi:c.done||0,right:c.right||0,done:c.done||0,answered:false};
+    show('play');
+    if(S.phase==='practice'&&S.qs.length){$('hint').textContent='Welcome back! Picking up where you left off.';S.qi>=PRACTICE?finish():nextQ()}
+    else {S.phase='learn';renderLearn()}
+    return;
+  }
+  S={u,l,phase:'learn',ci:0,review:!!(d[u]&&!d[u].pass),qs:[],qi:0,right:0,done:0,answered:false};
   show('play');renderLearn();
 }
 function buildPractice(){
@@ -243,26 +256,30 @@ function buildPractice(){
   S.qs=shuffle(qs).slice(0,PRACTICE);S.qi=0;S.right=0;
 }
 function setHud(){
-  const tot=S.l.cards.length+PRACTICE, done=S.phase==='learn'?S.ci:S.l.cards.length+S.qi;
+  const tot=S.l.cards.length+PRACTICE, done=S.phase==='learn'||S.viewing?S.ci:S.l.cards.length+S.qi;
   $('bar').style.width=(done/tot*100)+'%';
   $('cnt').textContent=S.phase==='learn'?'Learn '+(S.ci+1)+'/'+S.l.cards.length:'Q '+(S.qi+1)+'/'+PRACTICE+' · ✓'+S.right;
   $('tag').textContent=SUBJ[S.u][0]+' · '+S.l.title;
 }
+function saveCur(){if(!S)return;st.cur={date:today(),u:S.u,title:S.l.title,phase:S.phase,ci:S.ci,review:S.review,qs:S.qs,done:S.done||0,right:S.right};save()}
 function pop(){$('pcard').classList.remove('pop');void $('pcard').offsetWidth;$('pcard').classList.add('pop')}
 function renderLearn(){
   const c=S.l.cards[S.ci];
   $('learn').hidden=false;$('ask').hidden=true;
   $('lt').textContent=c[0];$('lx').textContent=c[1];$('lex').textContent=c[2];
   $('gotit').textContent=S.review?'NEXT CARD →':'GOT IT → QUICK CHECK';
-  $('hint').textContent=S.review?'Quick re-read before your new practice set.':'Tap “Read it to me” to hear it.';
-  setHud();pop();
+  $('hint').textContent=S.viewing?'Re-reading the lesson. Your practice is saved.':(S.review?'Quick re-read before your new practice set.':'Tap “Read it to me” to hear it.');
+  $('prevCard').hidden=S.ci===0;
+  if(S.viewing){$('gotit').textContent=S.ci+1<S.l.cards.length?'NEXT CARD →':'‹ BACK TO MY QUESTION'}
+  setHud();if(!S.viewing&&S.phase==='learn')saveCur();pop();
 }
 function afterCard(){
+  if(S.viewing){if(S.ci+1<S.l.cards.length){S.ci++;renderLearn()}else{S.viewing=false;S.phase='practice';nextQ()}return}
   if(S.review){S.ci++; if(S.ci<S.l.cards.length)renderLearn(); else beginPractice(); return}
   const c=S.l.cards[S.ci];
   ask({q:c[3],o:c[4],a:0,e:c[5],k:0,img:''},'check');
 }
-function beginPractice(){S.phase='practice';buildPractice();$('hint').textContent='Read carefully. The answers appear in a second.';nextQ()}
+function beginPractice(){S.phase='practice';buildPractice();S.done=0;saveCur();$('hint').textContent='Read carefully. The answers appear in a second.';nextQ()}
 function nextQ(){ask(S.qs[S.qi],'practice')}
 let cur=null;
 function ask(q,mode){
@@ -276,7 +293,9 @@ function ask(q,mode){
   [...$('opts').querySelectorAll('.opt span')].forEach((sp,p)=>sp.textContent=q.o[order[p]]);
   const plen=q.img?$('pic').textContent.length:0, delay=Math.min(q.img?6500:2200,700+(q.q.length+plen/2)*10), me=cur;
   setTimeout(()=>{if(cur===me)$('opts').className='opts'},delay);
-  $('fb').hidden=true;$('nx').hidden=true;pop();
+  $('fb').hidden=true;$('nx').hidden=true;
+  $('backBtn').hidden=false;$('backBtn').textContent=mode==='check'?'‹ Re-read this card':'Re-read the lesson';
+  pop();
 }
 function pick(p){
   if(S.answered)return;S.answered=true;
@@ -296,6 +315,7 @@ function pick(p){
     fb.firstChild.textContent=ok?['Nice!','Boom!','Got it!','Yes!','Crushed it!'][Math.floor(Math.random()*5)]:'Not quite. It’s: '+q.o[q.a];
     fb.lastChild.textContent=q.e;
     $('nx').textContent=S.qi+1<PRACTICE?'NEXT':'SEE MY SCORE';
+    S.done=S.qi+1;saveCur();$('backBtn').hidden=true;
     setHud();
   }
   $('nx').hidden=false;
@@ -310,6 +330,7 @@ function next(){
 function finish(){
   const t=today(); ORDER=orderFor(t); st.days[t]=st.days[t]||{}; const d=st.days[t], u=S.u, pass=S.right>=PASS;
   st.tries[S.l.title]=(st.tries[S.l.title]||0)+1;
+  delete st.cur;
   let bonus='';
   if(pass){
     const n=ORDER.filter(x=>d[x]&&d[x].pass).length+1;
@@ -351,7 +372,10 @@ $('say').addEventListener('click',()=>{const c=S.l.cards[S.ci];speak(c[0]+'. '+c
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!$('opts').classList.contains('wait'))pick(+b.dataset.p)});
 $('nx').addEventListener('click',next);
 $('say2').addEventListener('click',()=>speak($('pic').textContent+' . . . Question: '+$('qt').textContent));
-$('quit').addEventListener('click',home);
+$('quit').addEventListener('click',()=>{if(S&&!S.viewing&&S.phase==='learn')saveCur();S=null;home()});
+$('prevCard').addEventListener('click',()=>{if(S.ci>0){S.ci--;renderLearn()}});
+$('backBtn').addEventListener('click',()=>{if(cur.mode==='check'){renderLearn()}else if(!S.answered){S.viewing=true;S.ci=0;renderLearn()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.viewing&&S.phase==='learn')saveCur()});
 $('rMain').addEventListener('click',()=>{const u=S&&S.u; const d=(st.days[today()]||{})[u]; if(d&&!d.pass)startSession(u); else home()});
 $('rHome').addEventListener('click',home);
 $('pform').addEventListener('submit',check);
