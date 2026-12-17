@@ -188,8 +188,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <li>Then 20 practice questions (14 on the new lesson + 6 review from earlier lessons). He must get <b>17+ right on the first try (85%)</b> and write one short explanation (15+ words) to pass. Questions where the right answer “looked” longest are turned into True/False checks, and Math problems are typed on a number pad, so guessing doesn’t work. Below 80% he re-reads the lesson and gets a new set. The next lesson only unlocks after a pass.</li>
 <li>Each pass = <b>30 min Xbox</b> (all 5 = 2.5 hours). All 5 passed for 5 days in a row = <b>+30 min weekend bonus</b>.</li>
 <li>Reading: short passages for main idea, inference, author’s purpose, fact vs. opinion, summarizing and critical thinking (spotting scams and weak claims). Life Lessons: respect, honesty, time management, handling big feelings, peer pressure, online safety, emergencies, healthy habits. Science, English and Finance: what he failed first, then next-semester previews.</li>
+<li>After he passes a mission, he can tap it again to do the NEXT lesson as extra practice (no extra Xbox). Math problems are new every time; other subjects pick the questions he’s seen least.</li>
 <li>Progress saves after every card and every answer, on his iPad. If he leaves, the mission says “Continue” and picks up where he stopped. Always open it from the same Home Screen icon (not a private tab or a link inside a messaging app).</li>
 </ul>
+<h2 style="font-size:22px;margin-top:22px">Parent controls (on his iPad)</h2>
+<p class="small">Enter your parent PIN, then choose. These change the progress saved on THIS device.</p>
+<div class="field"><input id="ppin" type="password" inputmode="numeric" autocomplete="off" placeholder="Parent PIN" aria-label="Parent PIN"></div>
+<div class="btns" style="display:grid;gap:10px"><button class="big ghost" id="resetToday">Reset TODAY (redo today’s missions)</button><button class="big ghost" id="resetCur">Clear a stuck mission</button><button class="big ghost" id="resetAll" style="color:var(--bad);border-color:var(--bad)">Reset EVERYTHING (start over)</button></div>
+<div id="pmsg" style="margin-top:10px"></div>
 <h2 style="font-size:22px;margin-top:22px">His written answers</h2>
 <p class="small">Saved on his iPad. Open this page on HIS iPad to read them.</p>
 <div id="wlog"></div>
@@ -342,9 +348,9 @@ const r0=u=>curLesson(u);
 let S=null;
 function startSession(u){
   const t=today(), d=st.days[t]||{};
-  if(d[u]&&d[u].pass){showCode(u);return}
+  if(d[u]&&d[u].pass){if(st.cur&&st.cur.u===u&&st.cur.extra&&st.cur.title===curLesson(u).title){startExtra(u);return}showCode(u);return}
   const l=curLesson(u), c=st.cur;
-  if(c&&c.u===u&&c.title===l.title&&(c.phase!=='practice'&&c.phase!=='write'||(c.qs||[]).length===PRACTICE)){
+  if(c&&c.u===u&&c.title===l.title&&!!c.extra===!!(d[u]&&d[u].pass)&&(c.phase!=='practice'&&c.phase!=='write'||(c.qs||[]).length===PRACTICE)){
     S={u,l,phase:c.phase,ci:c.ci||0,review:!!c.review,qs:c.qs||[],qi:c.done||0,right:c.right||0,done:c.done||0,draft:c.draft||'',answered:false};
     show('play');
     if(S.phase==='write'){showWrite()}
@@ -366,25 +372,27 @@ function tfify(q){
 function buildPractice(){
   const {u,l}=S, ls=lessonsOf(u), idx=ls.indexOf(l), past=round(u)>1?ls.filter(x=>x!==l):ls.slice(0,idx), NEW=PRACTICE-REVIEW;
   const qs=[], seen=new Set(), add=q=>{if(q&&!seen.has(q.q)&&qs.length<PRACTICE){seen.add(q.q);qs.push(q)}};
+  const SN=st.seen||(st.seen={}), fresh=a=>shuffle(a).sort((x,y)=>(SN[x.q]||0)-(SN[y.q]||0));
   if(l.gen){
     for(let g=0;qs.length<NEW&&g<400;g++){const q=GEN[l.gen[g%l.gen.length]]();q.t=l.title;add(q)}
     const rg=past.flatMap(x=>x.gen||[]), pool=rg.length?rg:l.gen;
     for(let g=0;qs.length<PRACTICE&&g<400;g++){const q=GEN[pool[Math.floor(Math.random()*pool.length)]]();q.t=rg.length?'Review':l.title;add(q)}
   }else{
-    shuffle(BANK.filter(q=>q.u===u&&l.topics.includes(q.t))).slice(0,NEW).forEach(add);
+    fresh(BANK.filter(q=>q.u===u&&l.topics.includes(q.t))).slice(0,NEW).forEach(add);
     const rt=new Set(past.flatMap(x=>x.topics));
-    shuffle(BANK.filter(q=>q.u===u&&!l.topics.includes(q.t)&&rt.has(q.t))).forEach(add);
-    shuffle(BANK.filter(q=>q.u===u&&!l.topics.includes(q.t))).forEach(add);
+    fresh(BANK.filter(q=>q.u===u&&!l.topics.includes(q.t)&&rt.has(q.t))).forEach(add);
+    fresh(BANK.filter(q=>q.u===u&&!l.topics.includes(q.t))).forEach(add);
   }
+  if(!l.gen)qs.forEach(q=>{SN[q.q]=(SN[q.q]||0)+1});
   let tf=0;S.qs=shuffle(qs).map(q=>{if(tf>=8)return q;const t=tfify(q);if(t!==q)tf++;return t});S.qi=0;S.right=0;
 }
 function setHud(){
   const tot=S.l.cards.length+PRACTICE, done=S.phase==='learn'||S.viewing?S.ci:S.l.cards.length+S.qi;
   $('bar').style.width=(done/tot*100)+'%';
   $('cnt').textContent=S.phase==='write'?'Last step ✍️':S.phase==='learn'?'Learn '+(S.ci+1)+'/'+S.l.cards.length:'Q '+(S.qi+1)+'/'+PRACTICE+' · ✓'+S.right;
-  $('tag').textContent=SUBJ[S.u][0]+' · '+S.l.title;
+  $('tag').textContent=(S.extra?'EXTRA · ':'')+SUBJ[S.u][0]+' · '+S.l.title;
 }
-function saveCur(){if(!S)return;st.cur={date:today(),u:S.u,title:S.l.title,phase:S.phase,ci:S.ci,review:S.review,qs:S.qs,done:S.done||0,right:S.right,draft:S.draft||''};save()}
+function saveCur(){if(!S)return;st.cur={date:today(),u:S.u,title:S.l.title,phase:S.phase,ci:S.ci,review:S.review,qs:S.qs,done:S.done||0,right:S.right,draft:S.draft||'',extra:!!S.extra};save()}
 function pop(){$('pcard').classList.remove('pop');void $('pcard').offsetWidth;$('pcard').classList.add('pop')}
 function renderLearn(){
   const c=S.l.cards[S.ci];
@@ -474,6 +482,15 @@ function finish(){
   st.tries[S.l.title]=(st.tries[S.l.title]||0)+1;
   if(S.written){st.writes=(st.writes||[]).concat([{d:today(),s:SUBJ[S.u][0],t:S.l.title,p:writePrompt(),a:S.written}]).slice(-80)}
   delete st.cur;
+  if(S.extra){
+    if(pass)st.prog[u]++;
+    save();
+    $('rTitle').textContent=pass?'EXTRA LESSON PASSED':'ALMOST THERE';$('rTitle').style.color=pass?'var(--go)':'var(--amber)';
+    $('rScore').textContent=Math.round(S.right/PRACTICE*100)+'%';
+    $('rSub').textContent=S.right+' of '+PRACTICE+' right · extra practice (no extra Xbox)'+(pass?' · next lesson unlocked':' · need '+PASS+' to move on');
+    $('rPass').hidden=true;$('rMain').textContent=pass?'BACK TO MISSIONS':'TRY THIS EXTRA LESSON AGAIN';$('rHome').hidden=pass;
+    window._extraU=pass?null:u; show('res'); return;
+  }
   let bonus='';
   if(pass){
     const n=ORDER.filter(x=>d[x]&&d[x].pass).length+1;
@@ -494,12 +511,23 @@ function finish(){
   if(pass)[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.18),k*130));
   show('res');
 }
+function startExtra(u){
+  const l=curLesson(u), c=st.cur;
+  if(c&&c.u===u&&c.extra&&c.title===l.title&&(c.phase!=='practice'&&c.phase!=='write'||(c.qs||[]).length===PRACTICE)){
+    S={u,l,phase:c.phase,ci:c.ci||0,review:!!c.review,qs:c.qs||[],qi:c.done||0,right:c.right||0,done:c.done||0,draft:c.draft||'',answered:false,extra:true};
+    show('play');
+    if(S.phase==='write')showWrite();else if(S.phase==='practice'&&S.qs.length){S.qi>=PRACTICE?showWrite():nextQ()}else{S.phase='learn';renderLearn()}
+    return;
+  }
+  S={u,l,phase:'learn',ci:0,review:false,qs:[],qi:0,right:0,done:0,answered:false,extra:true};
+  show('play');renderLearn();
+}
 function showCode(u){
   const d=st.days[today()][u];
   $('rTitle').textContent='ALREADY PASSED';$('rTitle').style.color='var(--go)';
   $('rScore').textContent=Math.round(d.score/PRACTICE*100)+'%';$('rSub').textContent=d.title;
   $('rPass').hidden=false;$('rCode').textContent=d.code;$('rBonus').hidden=true;
-  $('rMain').textContent='BACK TO MISSIONS';$('rHome').hidden=true;show('res');
+  $('rMain').textContent='DO THE NEXT LESSON (EXTRA PRACTICE)';$('rHome').hidden=false;window._extraU=u;show('res');
 }
 function check(e){
   e.preventDefault();
@@ -519,16 +547,28 @@ $('quit').addEventListener('click',()=>{if(S&&!S.viewing&&S.phase==='learn')save
 $('prevCard').addEventListener('click',()=>{if(S.ci>0){S.ci--;renderLearn()}});
 $('backBtn').addEventListener('click',()=>{if(cur.mode==='check'){renderLearn()}else if(!S.answered){S.viewing=true;S.ci=0;renderLearn()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&!S.viewing&&S.phase==='learn')saveCur()});
-$('rMain').addEventListener('click',()=>{const u=S&&S.u; const d=(st.days[today()]||{})[u]; if(d&&!d.pass)startSession(u); else home()});
-$('rHome').addEventListener('click',home);
+$('rMain').addEventListener('click',()=>{if(window._extraU){const u=window._extraU;window._extraU=null;startExtra(u);return}const u=S&&S.u; const d=(st.days[today()]||{})[u]; if(d&&!d.pass)startSession(u); else home()});
+$('rHome').addEventListener('click',()=>{window._extraU=null;home()});
 $('pform').addEventListener('submit',check);
 $('keys').innerHTML=['1','2','3','4','5','6','7','8','9','−','0','⌫'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.answered)return;const k=b.dataset.k;
   if(k==='⌫')padVal=padVal.slice(0,-1);else if(k==='−'){padVal=padVal.startsWith('−')?padVal.slice(1):'−'+padVal}else if(padVal.replace('−','').length<6)padVal+=k;
   $('padv').className='padv';$('padv').textContent=padVal||'?'});
 $('padgo').addEventListener('click',typedSubmit);
+$('resetToday').addEventListener('click',()=>parentAct('today'));$('resetCur').addEventListener('click',()=>parentAct('cur'));$('resetAll').addEventListener('click',()=>parentAct('all'));
 $('wt').addEventListener('input',()=>{wc();if(S){S.draft=$('wt').value}});
 $('wgo').addEventListener('click',()=>{S.written=$('wt').value.trim();S.draft='';finish()});
+const PINH=3089555756;
+function parentAct(kind){
+  const ok=h32('pin|'+$('ppin').value.trim())===PINH, m=$('pmsg');
+  if(!ok){m.className='res bad';m.textContent='Wrong PIN.';return}
+  if(kind==='today'){delete st.days[today()];delete st.cur;if(st.last===today()){st.last=addDays(today(),-1);st.streak=Math.max(0,st.streak-1)}}
+  if(kind==='cur'){delete st.cur}
+  if(kind==='all'){if(!confirmAll){confirmAll=true;m.className='res bad';m.textContent='Tap “Reset EVERYTHING” once more to confirm. This erases all lessons, streak and written answers.';return}
+    st={prog:{R:0,M:0,S:0,E:0,F:0,L:0},days:{},streak:0,last:'',tries:{}};confirmAll=false}
+  save();m.className='res ok';m.textContent=kind==='today'?'Done: today’s missions are reset. He can do them again.':kind==='cur'?'Done: the stuck mission was cleared.':'Done: everything was reset.';$('ppin').value='';
+}
+let confirmAll=false;
 function renderWrites(){const w=(st.writes||[]).slice().reverse();$('wlog').innerHTML=w.length?w.map(()=>'<div class="wlog"><b></b><div class="small"></div><p></p></div>').join(''):'<p class="small">None yet.</p>';
   [...$('wlog').children].forEach((el,i)=>{if(!w[i])return;el.querySelector('b').textContent=w[i].d+' · '+w[i].s+' · '+w[i].t;el.querySelector('.small').textContent=w[i].p;el.querySelector('p').textContent=w[i].a})}
 function route(){if(location.hash==='#parent'){renderWrites();show('parent')}else home()}
