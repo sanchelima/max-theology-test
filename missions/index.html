@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <section class="card" id="approve" hidden style="border-color:var(--amber)"><h2 id="apT" style="font-size:26px"></h2><p class="small" id="apX"></p>
 <div class="field" style="display:flex;gap:10px;margin-top:12px"><input id="appin" type="password" inputmode="numeric" autocomplete="off" placeholder="Dad’s PIN" aria-label="Parent PIN" style="flex:1;min-height:56px;font:800 22px Nunito;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel2);color:var(--ink)"><button id="apgo" style="min-width:120px;border-radius:14px;background:var(--amber);color:#2a1a00;font-weight:800;font-size:18px">Unlock</button></div><div id="apmsg" class="small"></div></section>
 <div class="tiles" id="tiles"></div>
-<p class="small" style="text-align:center;margin:18px 0 40px">Each mission: learn 3 quick cards, then 20 questions (6 are review). Get 16 right (80%) and write one short explanation to pass and unlock 30 min.</p>
+<p class="small" style="text-align:center;margin:18px 0 40px">Each mission: learn 3 quick cards, then 20 questions (6 are review). Get 16 right (80%) to pass and unlock 30 min.</p>
 </main>
 
 <style>
@@ -195,9 +195,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <li>6 missions a day: Reading, Math, Science, English, Finance and Life Lessons. About 20–25 min each.</li>
 <li>Math follows his class: Module 3 (integers: absolute value, add, subtract, multiply, divide, word problems) and Module 4 (powers & exponents, order of operations, algebraic expressions, simplifying). Every practice problem comes with a solved example of the same kind right above it (1 solved, then his turn), and problems are freshly generated every try. No easy add/subtract: every problem uses bigger numbers and negatives.</li>
 <li>Each mission teaches 3 short lesson cards (with read-aloud). He can’t tap past a card for a few seconds, so he has to read it. After each card he answers a check question; if he misses it, the card is re-explained a different way until he gets it.</li>
-<li>Then 20 practice questions (14 on the new lesson + 6 review from earlier lessons). He must get <b>16+ right on the first try (80%)</b> and write one short explanation (15+ words) to pass. Questions where the right answer “looked” longest are turned into True/False checks, and Math problems are typed on a number pad, so guessing doesn’t work. Below the bar he re-reads the lesson and gets a new set. The next lesson only unlocks after a pass.</li>
+<li>Then 20 practice questions (14 on the new lesson + 6 review from earlier lessons). He must get <b>16+ right on the first try (80%)</b> to pass. Questions where the right answer “looked” longest are turned into True/False checks, and Math problems are typed on a number pad, so guessing doesn’t work. Below the bar he re-reads the lesson and gets a new set. The next lesson only unlocks after a pass.</li>
 <li>Science and English add a <b>Study Notes</b> page (all 3 cards + key facts) he has to read before practice.</li>
-<li><b>Rounds:</b> Round 1 = 6 missions at 80% to pass, 30 min each (3 hrs). After Round 1, he can ask for <b>Round 2</b>: you type your PIN on his iPad to unlock it. Round 2 = 85% to pass, 15 min each. <b>Round 3</b> (needs your PIN again) = 85%, 15 min each. Max 3 rounds a day (6 hrs max). Rounds 2–3 are harder: more review from all past lessons, harder multi-step math, no re-reading during the test, longer written answers (25 then 35 words).</li>
+<li><b>Rounds:</b> Round 1 = 6 missions at 80% to pass, 30 min each (3 hrs). After Round 1, he can ask for <b>Round 2</b>: you type your PIN on his iPad to unlock it. Round 2 = 85% to pass, 15 min each. <b>Round 3</b> (needs your PIN again) = 85%, 15 min each. Max 3 rounds a day (6 hrs max). Rounds 2–3 are harder: more review from all past lessons, harder multi-step math, no re-reading during the test.</li>
 <li>All of Round 1 passed for 5 days in a row = <b>+30 min weekend bonus</b>.</li>
 <li>Reading: short passages for main idea, inference, author’s purpose, fact vs. opinion, summarizing and critical thinking (spotting scams and weak claims). Life Lessons: respect, honesty, time management, handling big feelings, peer pressure, online safety, emergencies, healthy habits. Science, English and Finance: what he failed first, then next-semester previews.</li>
 <li>Math problems are new every time; other subjects pick the questions he’s seen least, so repeats are kept to a minimum.</li>
@@ -369,7 +369,7 @@ function home(){
   $('roundTag').textContent='ROUND '+D.round+' of 3 · pass '+Math.round(PASS/PRACTICE*100)+'% · '+MIN+' min each';
   $('earnedTxt').textContent=done?(D.round<3?'Round '+D.round+' complete! Ask Dad to unlock Round '+(D.round+1)+'.':'All 3 rounds done. Legendary!'):'Xbox earned today · '+passed+' of '+TOTAL+' missions passed in Round '+D.round;
   $('approve').hidden=!(done&&D.round<3);
-  if(done&&D.round<3){const n=RC[D.round+1];$('apT').textContent='Round '+(D.round+1)+' is locked 🔒';$('apX').textContent='Harder: need '+n.pass+'/'+PRACTICE+' ('+Math.round(n.pass/PRACTICE*100)+'%), more review, '+(n.mlvl>1?'harder math, ':'')+'no re-reading during the test, '+n.words+'-word written answers. Earns '+n.rate+' min per mission. Dad has to approve.';$('apmsg').textContent='';$('appin').value=''}
+  if(done&&D.round<3){const n=RC[D.round+1];$('apT').textContent='Round '+(D.round+1)+' is locked 🔒';$('apX').textContent='Harder: need '+n.pass+'/'+PRACTICE+' ('+Math.round(n.pass/PRACTICE*100)+'%), more review, '+(n.mlvl>1?'harder math, ':'')+'no re-reading during the test. Earns '+n.rate+' min per mission. Dad has to approve.';$('apmsg').textContent='';$('appin').value=''}
   const s=prevStreak(), n=s>0&&s%5===0?5:s%5;
   $('dots').innerHTML=[1,2,3,4,5].map(i=>`<span class="dot${i<=n?' on':''}">${i}</span>`).join('')+'<span>5 full days in a row = +30 min weekend bonus</span>';
   $('warn').hidden=canSave;
@@ -524,7 +524,7 @@ function next(){
   }else{S.qi++; S.qi<PRACTICE?nextQ():showWrite()}
 }
 function writePrompt(){return S.u==='M'?'Pick one problem from today and explain, step by step, how to solve it. Use the rules from the lesson.':'In your own words, explain this: '+S.l.cards[0][0]+'. Then give your own example.'}
-function showWrite(){
+function showWrite(){finish();return;
   S.phase='write';saveCur();setHud();
   $('learn').hidden=true;$('study').hidden=true;$('ask').hidden=true;$('write').hidden=false;
   $('wq').textContent=writePrompt();$('wt').value=S.draft||'';wc();$('hint').textContent='Last step! Real sentences, at least '+WORDS_MIN+' words.';
