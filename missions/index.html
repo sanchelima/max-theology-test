@@ -345,6 +345,11 @@ let st={prog:{R:0,M:0,S:0,E:0,F:0,L:0,X:0},days:{},streak:0,last:'',tries:{}};
 try{const r=localStorage.getItem('maxMissions3');if(r){const o=JSON.parse(r);st=Object.assign(st,o);st.prog=Object.assign({R:0,M:0,S:0,E:0,F:0,L:0,X:0},o.prog||{})}}catch(e){}
 // lesson set 2 added: anyone who had already finished (or lapped) set 1 starts at the first new lesson
 if((st.lv||1)<2){const OLD={S:9,E:8,F:9,L:10};for(const u in OLD)if(st.prog[u]>=OLD[u])st.prog[u]=OLD[u];st.lv=2}
+// auto-update: if a newer version has been published, reload to get it (checked on open and whenever the mission list is shown)
+const BUILD='12.19a';
+function checkUpdate(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==BUILD&&!sessionStorage.getItem('upd'+v)){sessionStorage.setItem('upd'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{})}catch(e){}}
+checkUpdate();
+{const b=document.createElement('div');b.textContent='version '+BUILD;b.style.cssText='position:fixed;right:8px;bottom:4px;font:11px sans-serif;opacity:.45;color:#fff;pointer-events:none;z-index:5';document.body.appendChild(b)}
 let canSave=true;const save=()=>{try{localStorage.setItem('maxMissions3',JSON.stringify(st))}catch(e){canSave=false}};
 try{localStorage.setItem('mm_t','1');localStorage.removeItem('mm_t')}catch(e){canSave=false}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -381,7 +386,7 @@ function speak(t){try{hush();const u=new SpeechSynthesisUtterance(t);u.rate=.92;
 
 function show(id){hush();if($('write'))$('write').hidden=true;for(const s of ['home','play','res','parent'])$(s).hidden=s!==id;window.scrollTo(0,0)}
 function home(){
-  ORDER=orderFor(today());
+  ORDER=orderFor(today());checkUpdate();
   const t=today(), D=DAY(t), d=D.res[D.round]; applyRound(D.round);
   const passed=ORDER.filter(u=>d[u]&&d[u].pass).length, done=passed===TOTAL;
   $('streak').textContent=prevStreak();
