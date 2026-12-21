@@ -209,6 +209,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <div class="field"><input id="ppin" type="password" inputmode="numeric" autocomplete="off" placeholder="Parent PIN" aria-label="Parent PIN"></div>
 <div class="btns" style="display:grid;gap:10px"><button class="big ghost" id="resetToday">Reset TODAY (redo today’s missions)</button><button class="big ghost" id="resetCur">Clear a stuck mission</button><button class="big ghost" id="resetAll" style="color:var(--bad);border-color:var(--bad)">Reset EVERYTHING (start over)</button></div>
 <div id="pmsg" style="margin-top:10px"></div>
+<h2 style="font-size:22px;margin-top:22px">Phone notifications</h2>
+<p class="small">Get a notification on your phone each time he finishes a mission. In the ntfy app, subscribe to a private channel name. Then type your PIN above and the same channel name here.</p>
+<div class="field"><input id="ntopic" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ntfy channel name" aria-label="ntfy channel name"></div>
+<div class="btns" style="display:grid;gap:10px"><button class="big ghost" id="nsave">Save &amp; send a test</button><button class="big ghost" id="noff">Turn notifications off</button></div>
+<div id="nmsg" class="small" style="margin-top:10px"></div>
 <h2 style="font-size:22px;margin-top:22px">His written answers</h2>
 <p class="small">Saved on his iPad. Open this page on HIS iPad to read them.</p>
 <div id="wlog"></div>
@@ -346,10 +351,12 @@ try{const r=localStorage.getItem('maxMissions3');if(r){const o=JSON.parse(r);st=
 // lesson set 2 added: anyone who had already finished (or lapped) set 1 starts at the first new lesson
 if((st.lv||1)<2){const OLD={S:9,E:8,F:9,L:10};for(const u in OLD)if(st.prog[u]>=OLD[u])st.prog[u]=OLD[u];st.lv=2}
 // auto-update: if a newer version has been published, reload to get it (checked on open and whenever the mission list is shown)
-const BUILD='12.19a';
+const BUILD='12.21a';
 function checkUpdate(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==BUILD&&!sessionStorage.getItem('upd'+v)){sessionStorage.setItem('upd'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{})}catch(e){}}
 checkUpdate();
 {const b=document.createElement('div');b.textContent='version '+BUILD;b.style.cssText='position:fixed;right:8px;bottom:4px;font:11px sans-serif;opacity:.45;color:#fff;pointer-events:none;z-index:5';document.body.appendChild(b)}
+// phone notifications (ntfy): channel name is typed in by the parent and kept only on this device
+function notify(msg,cb){if(!st.ntfy){cb&&cb(false);return}try{fetch('https://ntfy.sh/'+encodeURIComponent(st.ntfy),{method:'POST',body:msg,headers:{Title:'Missions'}}).then(r=>cb&&cb(r.ok)).catch(()=>cb&&cb(false))}catch(e){cb&&cb(false)}}
 let canSave=true;const save=()=>{try{localStorage.setItem('maxMissions3',JSON.stringify(st))}catch(e){canSave=false}};
 try{localStorage.setItem('mm_t','1');localStorage.removeItem('mm_t')}catch(e){canSave=false}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -595,6 +602,7 @@ function finish(){
   $('rScore').textContent=Math.round(S.right/PRACTICE*100)+'%';
   $('rSub').textContent=S.right+' of '+PRACTICE+' right on the first try'+(pass?'':' · you need '+PASS+' ('+Math.round(PASS/PRACTICE*100)+'%)');
   $('rPass').hidden=!pass;
+  if(!S.extra)notify(SUBJ[u][0]+': '+(pass?'PASSED':'not passed')+' '+S.right+'/'+PRACTICE+' · '+S.l.title+' · '+(BONUS[u]?'bonus':'Round '+rr+', '+ORDER.filter(x=>D.res[rr][x]&&D.res[rr][x].pass).length+' of '+TOTAL+' done')+' · '+(minsFor(rr,ORDER.filter(x=>D.res[rr][x]&&D.res[rr][x].pass).length)+bonusMin(D))+' min earned today');
   if(pass){$('rCode').textContent=d[u].code;$('rMin').textContent='+'+MIN+' MIN XBOX UNLOCKED';$('rBonus').hidden=!bonus;$('rBonus').textContent=bonus}
   $('rMain').textContent=pass?'BACK TO MISSIONS':'RE-READ LESSON + NEW QUESTIONS';
   $('rHome').hidden=pass;
@@ -648,6 +656,10 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   $('padv').className='padv';$('padv').textContent=padVal||'?'});
 $('padgo').addEventListener('click',typedSubmit);
 $('resetToday').addEventListener('click',()=>parentAct('today'));
+$('nsave').addEventListener('click',()=>{const m=$('nmsg');if(h32('pin|'+$('ppin').value.trim())!==PINH){m.textContent='Wrong PIN. Type your parent PIN in the box above first.';return}
+  const tp=$('ntopic').value.trim();if(!/^[A-Za-z0-9_-]{6,64}$/.test(tp)){m.textContent='Use 6 or more letters, numbers, dashes or underscores, with no spaces. It must match the name in the ntfy app exactly.';return}
+  st.ntfy=tp;save();m.textContent='Sending a test…';notify('Test: notifications are on. You will get a message each time a mission is finished.',ok=>{m.textContent=ok?'Saved. A test was sent. Check your phone.':'Saved, but the test could not be sent. Check the Wi-Fi and try again.'});$('ppin').value=''});
+$('noff').addEventListener('click',()=>{const m=$('nmsg');if(h32('pin|'+$('ppin').value.trim())!==PINH){m.textContent='Wrong PIN. Type your parent PIN in the box above first.';return}delete st.ntfy;save();$('ntopic').value='';m.textContent='Notifications are off.';$('ppin').value=''});
 $('stgo').addEventListener('click',()=>{clearInterval(window._rt);beginPractice()});
 $('apgo').addEventListener('click',()=>{if(h32('pin|'+$('appin').value.trim())!==PINH){$('apmsg').textContent='Wrong PIN.';return}const D=DAY();const d=D.res[D.round];if(ORDER.every(u=>d[u]&&d[u].pass)&&D.round<3){D.round++;D.res[D.round]={};save();beep(660,.15);home()}});$('resetCur').addEventListener('click',()=>parentAct('cur'));$('resetAll').addEventListener('click',()=>parentAct('all'));
 $('wt').addEventListener('input',()=>{wc();if(S){S.draft=$('wt').value}});
@@ -659,7 +671,7 @@ function parentAct(kind){
   if(kind==='today'){delete st.days[today()];delete st.cur;if(st.last===today()){st.last=addDays(today(),-1);st.streak=Math.max(0,st.streak-1)}}
   if(kind==='cur'){delete st.cur}
   if(kind==='all'){if(!confirmAll){confirmAll=true;m.className='res bad';m.textContent='Tap “Reset EVERYTHING” once more to confirm. This erases all lessons, streak and written answers.';return}
-    st={prog:{R:0,M:0,S:0,E:0,F:0,L:0,X:0},days:{},streak:0,last:'',tries:{}};confirmAll=false}
+    st={prog:{R:0,M:0,S:0,E:0,F:0,L:0,X:0},days:{},streak:0,last:'',tries:{},lv:2,ntfy:st.ntfy};confirmAll=false}
   save();m.className='res ok';m.textContent=kind==='today'?'Done: today’s missions are reset. He can do them again.':kind==='cur'?'Done: the stuck mission was cleared.':'Done: everything was reset.';$('ppin').value='';
 }
 let confirmAll=false;
