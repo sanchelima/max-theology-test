@@ -351,12 +351,16 @@ try{const r=localStorage.getItem('maxMissions3');if(r){const o=JSON.parse(r);st=
 // lesson set 2 added: anyone who had already finished (or lapped) set 1 starts at the first new lesson
 if((st.lv||1)<2){const OLD={S:9,E:8,F:9,L:10};for(const u in OLD)if(st.prog[u]>=OLD[u])st.prog[u]=OLD[u];st.lv=2}
 // auto-update: if a newer version has been published, reload to get it (checked on open and whenever the mission list is shown)
-const BUILD='12.21a';
+const BUILD='12.21b';
 function checkUpdate(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==BUILD&&!sessionStorage.getItem('upd'+v)){sessionStorage.setItem('upd'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{})}catch(e){}}
 checkUpdate();
 {const b=document.createElement('div');b.textContent='version '+BUILD;b.style.cssText='position:fixed;right:8px;bottom:4px;font:11px sans-serif;opacity:.45;color:#fff;pointer-events:none;z-index:5';document.body.appendChild(b)}
 // phone notifications (ntfy): channel name is typed in by the parent and kept only on this device
-function notify(msg,cb){if(!st.ntfy){cb&&cb(false);return}try{fetch('https://ntfy.sh/'+encodeURIComponent(st.ntfy),{method:'POST',body:msg,headers:{Title:'Missions'}}).then(r=>cb&&cb(r.ok)).catch(()=>cb&&cb(false))}catch(e){cb&&cb(false)}}
+function notify(msg,cb){if(!st.ntfy){cb&&cb(false);return}const url='https://ntfy.sh/'+encodeURIComponent(st.ntfy);
+  let fin=false;const done=(ok,err)=>{if(fin)return;fin=true;cb&&cb(ok,err)};setTimeout(()=>done(false,'no answer after 8 seconds'),8000);
+  // plain POST with no custom headers (nothing for the browser to pre-check); if that is refused, fall back to a simple GET
+  const get=()=>{try{fetch(url+'/publish?message='+encodeURIComponent(msg),{mode:'no-cors'}).then(()=>done(true),e=>done(false,String(e&&e.message||e)))}catch(e){done(false,String(e))}};
+  try{fetch(url,{method:'POST',body:msg,mode:'no-cors'}).then(()=>done(true),get)}catch(e){get()}}
 let canSave=true;const save=()=>{try{localStorage.setItem('maxMissions3',JSON.stringify(st))}catch(e){canSave=false}};
 try{localStorage.setItem('mm_t','1');localStorage.removeItem('mm_t')}catch(e){canSave=false}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -657,8 +661,8 @@ $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
 $('padgo').addEventListener('click',typedSubmit);
 $('resetToday').addEventListener('click',()=>parentAct('today'));
 $('nsave').addEventListener('click',()=>{const m=$('nmsg');if(h32('pin|'+$('ppin').value.trim())!==PINH){m.textContent='Wrong PIN. Type your parent PIN in the box above first.';return}
-  const tp=$('ntopic').value.trim();if(!/^[A-Za-z0-9_-]{6,64}$/.test(tp)){m.textContent='Use 6 or more letters, numbers, dashes or underscores, with no spaces. It must match the name in the ntfy app exactly.';return}
-  st.ntfy=tp;save();m.textContent='Sending a test…';notify('Test: notifications are on. You will get a message each time a mission is finished.',ok=>{m.textContent=ok?'Saved. A test was sent. Check your phone.':'Saved, but the test could not be sent. Check the Wi-Fi and try again.'});$('ppin').value=''});
+  const tp=$('ntopic').value.trim().toLowerCase();$('ntopic').value=tp;if(!/^[A-Za-z0-9_-]{6,64}$/.test(tp)){m.textContent='Use 6 or more letters, numbers, dashes or underscores, with no spaces. It must match the name in the ntfy app exactly.';return}
+  st.ntfy=tp;save();m.textContent='Sending a test…';notify('Test: notifications are on. You will get a message each time a mission is finished.',(ok,err)=>{m.textContent=ok?'Saved as “'+tp+'”. A test was sent. Check your phone. The name in the ntfy app must match exactly, in lowercase.':'Saved, but this iPad could not reach ntfy.sh'+(err?' ('+err+')':'')+'. If Screen Time or a content blocker limits websites on this iPad, allow ntfy.sh and try again.'});$('ppin').value=''});
 $('noff').addEventListener('click',()=>{const m=$('nmsg');if(h32('pin|'+$('ppin').value.trim())!==PINH){m.textContent='Wrong PIN. Type your parent PIN in the box above first.';return}delete st.ntfy;save();$('ntopic').value='';m.textContent='Notifications are off.';$('ppin').value=''});
 $('stgo').addEventListener('click',()=>{clearInterval(window._rt);beginPractice()});
 $('apgo').addEventListener('click',()=>{if(h32('pin|'+$('appin').value.trim())!==PINH){$('apmsg').textContent='Wrong PIN.';return}const D=DAY();const d=D.res[D.round];if(ORDER.every(u=>d[u]&&d[u].pass)&&D.round<3){D.round++;D.res[D.round]={};save();beep(660,.15);home()}});$('resetCur').addEventListener('click',()=>parentAct('cur'));$('resetAll').addEventListener('click',()=>parentAct('all'));
