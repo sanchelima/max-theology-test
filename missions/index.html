@@ -211,7 +211,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-off
 <div id="pmsg" style="margin-top:10px"></div>
 <h2 style="font-size:22px;margin-top:22px">Phone notifications</h2>
 <p class="small">Get a notification on your phone each time he finishes a mission. In the ntfy app, subscribe to a private channel name. Then type your PIN above and the same channel name here.</p>
-<div class="field"><input id="ntopic" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ntfy channel name" aria-label="ntfy channel name"></div>
+<div class="field"><input id="ntopic" type="text" style="text-transform:none;letter-spacing:0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ntfy channel name" aria-label="ntfy channel name"></div>
 <div class="btns" style="display:grid;gap:10px"><button class="big ghost" id="nsave">Save &amp; send a test</button><button class="big ghost" id="noff">Turn notifications off</button></div>
 <div id="nmsg" class="small" style="margin-top:10px"></div>
 <h2 style="font-size:22px;margin-top:22px">His written answers</h2>
@@ -351,7 +351,7 @@ try{const r=localStorage.getItem('maxMissions3');if(r){const o=JSON.parse(r);st=
 // lesson set 2 added: anyone who had already finished (or lapped) set 1 starts at the first new lesson
 if((st.lv||1)<2){const OLD={S:9,E:8,F:9,L:10};for(const u in OLD)if(st.prog[u]>=OLD[u])st.prog[u]=OLD[u];st.lv=2}
 // auto-update: if a newer version has been published, reload to get it (checked on open and whenever the mission list is shown)
-const BUILD='12.21b';
+const BUILD='12.21c';
 function checkUpdate(){try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==BUILD&&!sessionStorage.getItem('upd'+v)){sessionStorage.setItem('upd'+v,'1');location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{})}catch(e){}}
 checkUpdate();
 {const b=document.createElement('div');b.textContent='version '+BUILD;b.style.cssText='position:fixed;right:8px;bottom:4px;font:11px sans-serif;opacity:.45;color:#fff;pointer-events:none;z-index:5';document.body.appendChild(b)}
